@@ -1,6 +1,7 @@
 // Replantio translations. Keys are the English strings used in app.js.
 // Every language dict must cover the same keys; scripts/check_i18n.mjs verifies parity.
 const PT = {
+  "An initiative of": "Uma iniciativa do",
   "Analyze": "Analisar",
   "Find land": "Achar terrenos",
   "Import": "Importar",
@@ -316,6 +317,7 @@ const PT = {
 };
 
 const ES = {
+  "An initiative of": "Una iniciativa de",
   "Analyze": "Analizar",
   "Find land": "Buscar terrenos",
   "Import": "Importar",
@@ -617,6 +619,7 @@ const ES = {
 };
 
 const FR = {
+  "An initiative of": "Une initiative du",
   "Analyze": "Analyser",
   "Find land": "Trouver des terrains",
   "Import": "Importer",
@@ -919,6 +922,7 @@ const FR = {
 
 // placeholders: filled with native-quality translations (zh ja ru id hi de sw)
 const ZH = {
+  "An initiative of": "发起方：",
   "Analyze": "分析",
   "Find land": "找地",
   "Import": "导入",
@@ -1290,6 +1294,7 @@ const ZH = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "生物固氮植物：利用大气中的氮丰富退化土壤",
 };
 const JA = {
+  "An initiative of": "主催：",
   "Analyze": "分析する",
   "Find land": "土地を探す",
   "Import": "インポート",
@@ -1661,6 +1666,7 @@ const JA = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "生物学的窒素固定植物：大気中の窒素を取り込み荒廃した土壌を肥沃化",
 };
 const RU = {
+  "An initiative of": "Инициатива",
   "Analyze": "Анализировать",
   "Find land": "Найти землю",
   "Import": "Импорт",
@@ -2032,6 +2038,7 @@ const RU = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Биологический азотфиксатор: обогащает деградированные почвы атмосферным азотом",
 };
 const ID = {
+  "An initiative of": "Sebuah inisiatif dari",
   "Analyze": "Analisis",
   "Find land": "Cari lahan",
   "Import": "Impor",
@@ -2403,6 +2410,7 @@ const ID = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Pengikat nitrogen biologis: memperkaya tanah terdegradasi dengan nitrogen atmosfer",
 };
 const HI = {
+  "An initiative of": "एक पहल",
   "Analyze": "विश्लेषण करें",
   "Find land": "ज़मीन खोजें",
   "Import": "इंपोर्ट करें",
@@ -2774,6 +2782,7 @@ const HI = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "जैविक नाइट्रोजन स्थिरीकरण: वायुमंडलीय नाइट्रोजन से निम्नीकृत मिट्टी को समृद्ध करता है",
 };
 const DE = {
+  "An initiative of": "Eine Initiative von",
   "Analyze": "Analysieren",
   "Find land": "Flächen finden",
   "Import": "Importieren",
@@ -3145,6 +3154,7 @@ const DE = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Biologischer Stickstofffixierer: reichert degradierte Böden mit Luftstickstoff an",
 };
 const SW = {
+  "An initiative of": "Mpango wa",
   "Analyze": "Chambua",
   "Find land": "Tafuta ardhi",
   "Import": "Leta",
@@ -3517,6 +3527,7 @@ const SW = {
 };
 
 const TR = {
+  "An initiative of": "Bir girişim:",
   "Analyze": "Analiz Et",
   "Find land": "Arazi Bul",
   "Import": "İçe Aktar",

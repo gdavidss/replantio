@@ -2742,7 +2742,11 @@ const aboutEl = $("#about");
 aboutEl.innerHTML = `
   <p>${tr("Draw an area anywhere on Earth: Replantio shows which species would thrive there, how they grow, the carbon they store, and what restoration costs. Open data, open model.")}</p>
   <p class="about-links">${tr("created by")} <a href="https://guidavid.com" target="_blank" rel="noopener">guidavid.com</a>
-  &middot; <a href="https://github.com/gdavidss/replantio" target="_blank" rel="noopener">${tr("Open source on GitHub")}</a></p>`;
+  &middot; <a href="https://github.com/gdavidss/replantio" target="_blank" rel="noopener">${tr("Open source on GitHub")}</a></p>
+  <div class="about-initiative">
+    <p>${tr("An initiative of")} <a href="https://cibernetico.org" target="_blank" rel="noopener">Movimento Cibernético Brasileiro</a>.</p>
+    <a class="about-org" href="https://cibernetico.org" target="_blank" rel="noopener"><img src="assets/mcbr.svg" alt="Movimento Cibernético Brasileiro" width="131" height="48" loading="lazy"></a>
+  </div>`;
 brandEl.addEventListener("click", () => { aboutEl.hidden = !aboutEl.hidden; });
 document.addEventListener("click", e => {
   if (!aboutEl.hidden && !e.target.closest(".brand") && !e.target.closest("#about")) aboutEl.hidden = true;
