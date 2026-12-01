@@ -949,3 +949,14 @@ html, body { margin: 0; height: 100%; background: #0a0d0b; color: var(--text); }
   #intro .ialt { white-space: normal; flex: 1; min-width: 0; font-size: 13px; }
   #intro #intro-go { min-height: 44px; padding: 0 18px; font-size: 15px; }
 }
+
+.search-reason { padding: 0 0 12px; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+.search-reason { padding-left: var(--pad); padding-right: var(--pad); }
+.chips-row [data-edible] { border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 10px; }
+.chips-row [data-edible].on { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+@media (max-width: 760px) {
+  .chips-row { flex-wrap: wrap; overflow: visible; }
+  .chips-main { flex: 1 1 100%; min-width: 0; max-width: 100%; overflow-x: auto; }
+  .chips-row [data-edible] { min-height: 38px; padding: 0 13px; }
+  .search-reason { font-size: 13px; }
+}

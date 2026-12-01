@@ -1,6 +1,11 @@
 // Replantio translations. Keys are the English strings used in app.js.
 // Every language dict must cover the same keys; scripts/check_i18n.mjs verifies parity.
 const PT = {
+  "Edible plants": "Plantas alimentícias",
+  "Can I grow…?": "Posso plantar…?",
+  "Hidden by your current filters.": "Oculta pelos filtros atuais.",
+  "Model limits: {factors}.": "Limitações do modelo: {factors}.",
+
   "An initiative of": "Uma iniciativa do",
   "Analyze": "Analisar",
   "Find land": "Achar terrenos",
@@ -317,6 +322,11 @@ const PT = {
 };
 
 const ES = {
+  "Edible plants": "Plantas alimenticias",
+  "Can I grow…?": "¿Puedo cultivar…?",
+  "Hidden by your current filters.": "Oculta por los filtros actuales.",
+  "Model limits: {factors}.": "Limitaciones del modelo: {factors}.",
+
   "An initiative of": "Una iniciativa de",
   "Analyze": "Analizar",
   "Find land": "Buscar terrenos",
@@ -619,6 +629,11 @@ const ES = {
 };
 
 const FR = {
+  "Edible plants": "Plantes alimentaires",
+  "Can I grow…?": "Puis-je cultiver… ?",
+  "Hidden by your current filters.": "Masquée par vos filtres actuels.",
+  "Model limits: {factors}.": "Limites du modèle : {factors}.",
+
   "An initiative of": "Une initiative du",
   "Analyze": "Analyser",
   "Find land": "Trouver des terrains",
@@ -922,6 +937,11 @@ const FR = {
 
 // placeholders: filled with native-quality translations (zh ja ru id hi de sw)
 const ZH = {
+  "Edible plants": "食用植物",
+  "Can I grow…?": "我能种植……吗？",
+  "Hidden by your current filters.": "被当前筛选条件隐藏。",
+  "Model limits: {factors}.": "模型限制：{factors}。",
+
   "An initiative of": "发起方：",
   "Analyze": "分析",
   "Find land": "找地",
@@ -1294,6 +1314,11 @@ const ZH = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "生物固氮植物：利用大气中的氮丰富退化土壤",
 };
 const JA = {
+  "Edible plants": "食用植物",
+  "Can I grow…?": "育てられますか…？",
+  "Hidden by your current filters.": "現在のフィルターで非表示です。",
+  "Model limits: {factors}.": "モデル上の制約：{factors}。",
+
   "An initiative of": "主催：",
   "Analyze": "分析する",
   "Find land": "土地を探す",
@@ -1666,6 +1691,11 @@ const JA = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "生物学的窒素固定植物：大気中の窒素を取り込み荒廃した土壌を肥沃化",
 };
 const RU = {
+  "Edible plants": "Пищевые растения",
+  "Can I grow…?": "Можно ли выращивать…?",
+  "Hidden by your current filters.": "Скрыто текущими фильтрами.",
+  "Model limits: {factors}.": "Ограничения модели: {factors}.",
+
   "An initiative of": "Инициатива",
   "Analyze": "Анализировать",
   "Find land": "Найти землю",
@@ -2038,6 +2068,11 @@ const RU = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Биологический азотфиксатор: обогащает деградированные почвы атмосферным азотом",
 };
 const ID = {
+  "Edible plants": "Tanaman pangan",
+  "Can I grow…?": "Bisakah saya menanam…?",
+  "Hidden by your current filters.": "Disembunyikan oleh filter saat ini.",
+  "Model limits: {factors}.": "Batas model: {factors}.",
+
   "An initiative of": "Sebuah inisiatif dari",
   "Analyze": "Analisis",
   "Find land": "Cari lahan",
@@ -2410,6 +2445,11 @@ const ID = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Pengikat nitrogen biologis: memperkaya tanah terdegradasi dengan nitrogen atmosfer",
 };
 const HI = {
+  "Edible plants": "खाद्य पौधे",
+  "Can I grow…?": "क्या मैं उगा सकता हूँ…?",
+  "Hidden by your current filters.": "वर्तमान फ़िल्टर से छिपा हुआ है।",
+  "Model limits: {factors}.": "मॉडल की सीमाएँ: {factors}।",
+
   "An initiative of": "एक पहल",
   "Analyze": "विश्लेषण करें",
   "Find land": "ज़मीन खोजें",
@@ -2782,6 +2822,11 @@ const HI = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "जैविक नाइट्रोजन स्थिरीकरण: वायुमंडलीय नाइट्रोजन से निम्नीकृत मिट्टी को समृद्ध करता है",
 };
 const DE = {
+  "Edible plants": "Nahrungspflanzen",
+  "Can I grow…?": "Kann ich … anbauen?",
+  "Hidden by your current filters.": "Durch aktuelle Filter ausgeblendet.",
+  "Model limits: {factors}.": "Modellgrenzen: {factors}.",
+
   "An initiative of": "Eine Initiative von",
   "Analyze": "Analysieren",
   "Find land": "Flächen finden",
@@ -3154,6 +3199,11 @@ const DE = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Biologischer Stickstofffixierer: reichert degradierte Böden mit Luftstickstoff an",
 };
 const SW = {
+  "Edible plants": "Mimea ya chakula",
+  "Can I grow…?": "Je, ninaweza kupanda…?",
+  "Hidden by your current filters.": "Imefichwa na vichujio vya sasa.",
+  "Model limits: {factors}.": "Mipaka ya modeli: {factors}.",
+
   "An initiative of": "Mpango wa",
   "Analyze": "Chambua",
   "Find land": "Tafuta ardhi",
@@ -3527,6 +3577,11 @@ const SW = {
 };
 
 const TR = {
+  "Edible plants": "Gıda bitkileri",
+  "Can I grow…?": "Yetiştirebilir miyim…?",
+  "Hidden by your current filters.": "Mevcut filtreleriniz tarafından gizleniyor.",
+  "Model limits: {factors}.": "Model sınırlamaları: {factors}.",
+
   "An initiative of": "Bir girişim:",
   "Analyze": "Analiz Et",
   "Find land": "Arazi Bul",

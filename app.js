@@ -1,3 +1,4 @@
+import { matchesUse, ediblePreset, safeContext, MODEL_VERSION, APP_VERSION } from "./discovery.js";
 import { aggregateClimate, applyClimateDelta, scoreSpecies, tiebreakScore, grade, gradeColor, monthlyDaylengths, monthlySlopeSolarFactors, monthlyFlatInsolation, maxSoilDepthCm, aggregateSoilProfile, normalizeSearch, koppenGeigerClass, KOPPEN_DESCRIPTIONS, establishmentStrategy, sowingWindow, csvEscape } from "./scoring.js";
 import { DICTS, LANGS, NAMES, LOCALES, MONTHS_ALL } from "./i18n.js";
 import { CLASSES, projection, maturityYears, co2eKgPerTree, co2eTonsPerHa, height, dbhCm, crownDiameterM, crownDisplayM, standDisplay, STEMS_PER_HA } from "./growth.js";
@@ -739,7 +740,7 @@ panel.addEventListener("click", e => {
 });
 
 // ---------- results rendering ----------
-const USE_LABELS = { timber: "timber", fruit: "fruit", environmental: "environment", medicinal: "medicinal", forage: "forage", materials: "materials", food: "food", ornamental: "ornamental" };
+const USE_LABELS = { timber: "timber", fruit: "fruit", environmental: "environment", medicinal: "medicinal", forage: "forage", materials: "materials", edible: "Edible plants", food: "food", ornamental: "ornamental" };
 
 const nativeHere = sp => current.cc && NATIVES[sp.id] ? NATIVES[sp.id].includes(current.cc) : null;
 
@@ -893,7 +894,7 @@ const crownCls = g => CROWN_CLS[g] ??= crownDisplayM(CLASSES[g], Math.min(maturi
 const critMatch = (s, c) => s.score > 0.05
   && !invasiveHere(s.sp) // never recommend a recorded invasive, under any filter
   && (c.habit === "all" || (c.habit === "nontree" ? s.sp.porte !== "tree" : s.sp.porte === c.habit))
-  && (c.use === "all" || s.sp.uses.includes(c.use))
+  && matchesUse(s.sp.uses, c.use)
   && (!c.nativeOnly || (nativeHere(s.sp) === true && nativeRegion(s.sp) !== false))
   && (!c.matMax || (s.sp.tree && matCls(s.sp.gclass) <= c.matMax))
   && (!c.crownMin || (s.sp.tree && crownCls(s.sp.gclass) >= c.crownMin))
@@ -920,7 +921,7 @@ const CRIT_DIMS = () => [
   },
   {
     key: "use", label: "Use", cur: current.filter,
-    opts: [["all", tr("all uses")], ...["timber", "fruit", "environmental", "medicinal", "forage"].map(u => [u, tr(USE_LABELS[u])])],
+    opts: [["all", tr("all uses")], ...["edible", "food", "timber", "fruit", "environmental", "medicinal", "forage"].map(u => [u, tr(USE_LABELS[u])])],
     over: v => ({ use: v }),
   },
   ...((current.habit ?? "tree") === "tree" ? [{
@@ -949,7 +950,7 @@ function chipsMarkup() {
   const chip = (on, f, v, label, n) =>
     `<button type="button" class="opt${on ? " on" : ""}" data-f="${f}" data-v="${v}" aria-pressed="${on ? "true" : "false"}"${!on && n === 0 ? " disabled" : ""}>${label}${!on && n != null ? `<span class="c">${n}</span>` : ""}</button>`;
   const natN = current.nativeOnly ? null : critCount({ nativeOnly: true });
-  return `<div class="sp-search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="sp-search" type="search" placeholder="${tr("Search a species: bean, oak, Quercus...")}" value="${(current.q ?? "").replace(/"/g, "&quot;")}" autocomplete="off" spellcheck="false"></div>
+  return `<div class="sp-search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="sp-search" type="search" aria-label="${tr("Can I grow…?")}" placeholder="${tr("Can I grow…?")}" value="${(current.q ?? "").replace(/"/g, "&quot;")}" autocomplete="off" spellcheck="false"></div>
   <div class="chips-row">
     <div class="chips-main">
       ${current.cc ? `<button class="opt chip-toggle${current.nativeOnly ? " on" : ""}" data-f="origin" data-v="${current.nativeOnly ? "all" : "native"}"${current.nativeOnly ? ' aria-pressed="true"' : ' aria-pressed="false"'}${!current.nativeOnly && natN === 0 ? " disabled" : ""}><span class="dot" aria-hidden="true"></span>${tr("native here")}${!current.nativeOnly && natN != null ? `<span class="c">${natN}</span>` : ""}</button>` : ""}
@@ -959,6 +960,7 @@ function chipsMarkup() {
         ${chip(habit === "all", "habit", "all", tr("everything"), habit === "all" ? null : critCount({ habit: "all" }))}
       </div>
     </div>
+    <button type="button" class="opt${current.filter === 'edible' ? ' on' : ''}" data-edible aria-pressed="${current.filter === 'edible'}">${tr("Edible plants")}</button>
     ${irrChip}
     <button class="crit-toggle" data-crit-toggle aria-expanded="${current.critOpen ? "true" : "false"}">${tr("more filters")}<i class="car"></i></button>
   </div>`;
@@ -982,8 +984,20 @@ function searchMatches(q) {
       .some(n => n && deacc(n).includes(needle));
   }).slice(0, 30);
 }
+const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function searchExplanation(s) {
+  const notes = [];
+  if (s.score > 0.05 && !critMatch(s, critState())) notes.push(tr("Hidden by your current filters."));
+  if (s.score <= 0.4) {
+    const labels = {temp:'Temperature', rain:'Rainfall', ph:'Soil pH', frost:'Frost', photo:'Photoperiod', chill:'Winter dormancy', drain:'Drainage', depth:'Soil depth', texture:'Soil texture'};
+    const limited = Object.entries(s.factors).filter(([k,v])=>k in labels && typeof v === 'number' && v < 1).map(([k])=>tr(labels[k]));
+    if (limited.length) notes.push(tfmt("Model limits: {factors}.", {factors:limited.join(', ')}));
+    if (!current.site.irrigated && s.factors.rain < 0.2 && s.factors.temp >= 0.5 && scoreSpecies(s.sp, {...current.site, irrigated: true}, current.evOpts(s.sp)).score > s.score) notes.push(tr("Rainfall is the limiting factor here. The model scores rainfed growing only; irrigation changes this picture entirely."));
+  }
+  return notes.length ? `<div class="search-reason">${notes.map(escapeText).join(' ')}</div>` : '';
+}
 function searchListHtml(matches) {
-  if (!matches.length) return `<div class="sp-empty">${tfmt("Nothing in the species base matches “{q}”.", { q: current.q })}</div>`;
+  if (!matches.length) return `<div class="sp-empty">${tfmt("Nothing in the species base matches “{q}”.", { q: escapeText(current.q) })}</div>`;
   return matches.map((s, i) => invasiveHere(s.sp)
     ? `<div class="sp"><div class="sp-head noexpand">
         <div class="sp-thumb" data-thumb="${s.sp.id}"${s.photo?.sq ? ` style="background-image:url(&quot;${s.photo.sq}&quot;)"` : ""}></div>
@@ -993,7 +1007,7 @@ function searchListHtml(matches) {
         </div>
         <div class="sp-get"><span class="inv">${tr("recorded as invasive here; not recommended")}</span></div>
       </div></div>`
-    : speciesRow(s, i)).join("");
+    : speciesRow(s, i).replace('<div class="sp-body"', searchExplanation(s) + '<div class="sp-body"')).join("");
 }
 
 function critMarkup() {
@@ -1230,6 +1244,11 @@ content.addEventListener("click", e => {
     content.querySelector(".chips-row .opt")?.focus({ preventScroll: true });
     return;
   }
+  if (e.target.closest('[data-edible]')) {
+    Object.assign(current, ediblePreset(current)); renderResults(); loadRowPhotos();
+    content.querySelector('[data-edible]')?.focus({ preventScroll: true });
+    track('edible_preset', { cc: current.cc }); return;
+  }
   const opt = e.target.closest(".opt[data-f]");
   if (opt) {
     if (!current) return;
@@ -1279,6 +1298,12 @@ content.addEventListener("click", e => {
   }
   const fb = e.target.closest("[data-fb]");
   if (fb) {
+    const snapshot = safeContext({ appVersion: APP_VERSION, modelVersion: MODEL_VERSION,
+      query: current.q || '', filters: critState(), site: current.site,
+      species: [...content.querySelectorAll('.sp')].filter(el => !el.querySelector('.sp-body')?.hidden || current.q?.trim())
+        .map(el => current.scored.find(s=>s.sp.id === +el.dataset.id)).filter(Boolean)
+        .slice(0, 5).map(s=>({id:s.sp.id, name:s.sp.sci, score:s.score, factors:s.factors, evidence:current.evOpts(s.sp)})) });
+    const feedbackArea = { cc:current.cc, city:current.city, ha:current.ha, lang:LANG, hash:location.hash.slice(0,2000) };
     const wrap = document.createElement("div");
     wrap.className = "fb-form";
     wrap.innerHTML = `<textarea maxlength="2000" rows="3" placeholder="${tr("What was wrong, or what was missing?")}"></textarea>
@@ -1299,8 +1324,7 @@ content.addEventListener("click", e => {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             message: msg, website: wrap.querySelector(".hp").value,
-            cc: current.cc, city: current.city, ha: current.ha, lang: LANG,
-            hash: location.hash.slice(0, 2000),
+            ...feedbackArea, context: snapshot,
           }),
         })).ok;
       } catch { }
