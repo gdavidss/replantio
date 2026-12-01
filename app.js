@@ -944,9 +944,9 @@ function chipsMarkup() {
   const habit = current.habit ?? "tree";
   const fam = ["nontree", "shrub", "herb", "grass", "vine"].includes(habit); // any non-tree selection lights the family chip
   const irr = !!current?.site?.irrigated;
-  const irrTitle = tr("Scored as irrigated: water counts as available up to this species' optimum. Excess rain still applies.").replace(/"/g, "&quot;");
-  const irrLabel = tr("irrigated").replace(/"/g, "&quot;");
-  const irrChip = `<button type="button" class="opt chip-irr${irr ? " on" : ""}" data-f="irr" data-v="toggle" aria-pressed="${irr ? "true" : "false"}" title="${irrTitle}" aria-label="${irrLabel}"><svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="${irr ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M12 2.7s6.5 7.1 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.8 12 2.7 12 2.7z"/></svg>${irrLabel}</button>`;
+  const irrTitle = tr("Assumes enough watering for each plant. Excess rain still matters.").replace(/"/g, "&quot;");
+  const irrLabel = tr("I’ll water the plants").replace(/"/g, "&quot;");
+  const irrChip = `<button type="button" class="opt chip-irr${irr ? " on" : ""}" data-f="irr" data-v="toggle" aria-pressed="${irr ? "true" : "false"}" title="${irrTitle}" aria-label="${irrLabel}"${irr ? ' aria-describedby="watering-note"' : ''}><svg aria-hidden="true" focusable="false" width="11" height="11" viewBox="0 0 24 24" fill="${irr ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M12 2.7s6.5 7.1 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.8 12 2.7 12 2.7z"/></svg>${irrLabel}</button>`;
   const chip = (on, f, v, label, n) =>
     `<button type="button" class="opt${on ? " on" : ""}" data-f="${f}" data-v="${v}" aria-pressed="${on ? "true" : "false"}"${!on && n === 0 ? " disabled" : ""}>${label}${!on && n != null ? `<span class="c">${n}</span>` : ""}</button>`;
   const natN = current.nativeOnly ? null : critCount({ nativeOnly: true });
@@ -963,7 +963,7 @@ function chipsMarkup() {
     <button type="button" class="opt${current.filter === 'edible' ? ' on' : ''}" data-edible aria-pressed="${current.filter === 'edible'}">${tr("Edible plants")}</button>
     ${irrChip}
     <button class="crit-toggle" data-crit-toggle aria-expanded="${current.critOpen ? "true" : "false"}">${tr("more filters")}<i class="car"></i></button>
-  </div>`;
+  </div>${irr ? `<p id="watering-note" class="watering-note">${tr("Assumes enough watering for each plant. Excess rain still matters.")}</p>` : ''}`;
 }
 
 // the pristine state for this analysis: native-first, trees, no extra criteria
@@ -1117,19 +1117,7 @@ function renderResults() {
     </div>` : ""}
     ${disc("why", "Why these plants?", whyBlock)}
     ${disc("proj", "For projects", projectsBlock)}`}
-    <div class="footnote">
-      ${tr("Data:")} <a href="https://gaez.fao.org/pages/ecocrop" target="_blank">FAO EcoCrop</a> &middot;
-      <a href="https://open-meteo.com/" target="_blank">Open-Meteo ERA5</a> &middot;
-      <a href="https://soilgrids.org/" target="_blank">SoilGrids 2.0, ISRIC (CC-BY 4.0)</a> &middot;
-      <a href="https://www.gbif.org/" target="_blank">GBIF</a> &middot;
-      <a href="https://powo.science.kew.org/" target="_blank">WCVP v16, RBG Kew (CC BY 3.0)</a> &middot;
-      <a href="https://ser-sid.org/" target="_blank">Seed Information Database, SER-INSR / RBG Kew (CC BY)</a> &middot;
-      <a href="https://www.inaturalist.org/" target="_blank">${tr("Photos: iNaturalist")}</a> &middot;
-      <a href="https://escolhas.org/wp-content/uploads/2023/09/Relatorio_RecuperacaoVegetal_Final.pdf" target="_blank">${tr("Costs: Instituto Escolhas 2023")}</a> &middot;
-      <a href="https://www.ogm.gov.tr/tr/e-kutuphane-sitesi/mevzuat-sitesi/Talimatlar/01.01.2025%20Tarihinden%20%C4%B0tibaren%202025%20Y%C4%B1l%C4%B1%20Birim%20Bedellleri.pdf" target="_blank">OGM 2025 (TR)</a> &middot;
-      <a href="https://ojs.sazu.si/folia_bio_geo/article/view/8084" target="_blank">SFS Slovenia</a><br>
-      ${tr("Map:")} Esri World Imagery (Esri, Vantor, Earthstar Geographics) &middot; &copy; OpenStreetMap contributors &middot; &copy; CARTO &middot; Leaflet
-    </div>
+
     </div>
     <div class="panel-fade"></div>`);
 }

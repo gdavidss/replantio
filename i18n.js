@@ -1,6 +1,9 @@
 // Replantio translations. Keys are the English strings used in app.js.
 // Every language dict must cover the same keys; scripts/check_i18n.mjs verifies parity.
 const PT = {
+  "I’ll water the plants": "Vou regar",
+  "Assumes enough watering for each plant. Excess rain still matters.": "A análise considera água suficiente para cada planta. Excesso de chuva ainda limita o cultivo.",
+
   "Edible plants": "Plantas alimentícias",
   "Can I grow…?": "Posso plantar…?",
   "Hidden by your current filters.": "Oculta pelos filtros atuais.",
@@ -322,6 +325,9 @@ const PT = {
 };
 
 const ES = {
+  "I’ll water the plants": "Voy a regar",
+  "Assumes enough watering for each plant. Excess rain still matters.": "El análisis supone agua suficiente para cada planta. El exceso de lluvia sigue limitando el cultivo.",
+
   "Edible plants": "Plantas alimenticias",
   "Can I grow…?": "¿Puedo cultivar…?",
   "Hidden by your current filters.": "Oculta por los filtros actuales.",
@@ -629,6 +635,9 @@ const ES = {
 };
 
 const FR = {
+  "I’ll water the plants": "Je vais arroser",
+  "Assumes enough watering for each plant. Excess rain still matters.": "L’analyse suppose un arrosage suffisant pour chaque plante. L’excès de pluie reste limitant.",
+
   "Edible plants": "Plantes alimentaires",
   "Can I grow…?": "Puis-je cultiver… ?",
   "Hidden by your current filters.": "Masquée par vos filtres actuels.",
@@ -937,6 +946,9 @@ const FR = {
 
 // placeholders: filled with native-quality translations (zh ja ru id hi de sw)
 const ZH = {
+  "I’ll water the plants": "我会浇水",
+  "Assumes enough watering for each plant. Excess rain still matters.": "分析假设每种植物都能获得足够的水。降雨过多仍会限制生长。",
+
   "Edible plants": "食用植物",
   "Can I grow…?": "我能种植……吗？",
   "Hidden by your current filters.": "被当前筛选条件隐藏。",
@@ -1314,6 +1326,9 @@ const ZH = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "生物固氮植物：利用大气中的氮丰富退化土壤",
 };
 const JA = {
+  "I’ll water the plants": "水やりをします",
+  "Assumes enough watering for each plant. Excess rain still matters.": "各植物に十分な水を与えると仮定します。雨が多すぎる場合の制約は残ります。",
+
   "Edible plants": "食用植物",
   "Can I grow…?": "育てられますか…？",
   "Hidden by your current filters.": "現在のフィルターで非表示です。",
@@ -1691,6 +1706,9 @@ const JA = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "生物学的窒素固定植物：大気中の窒素を取り込み荒廃した土壌を肥沃化",
 };
 const RU = {
+  "I’ll water the plants": "Я буду поливать",
+  "Assumes enough watering for each plant. Excess rain still matters.": "Расчёт предполагает достаточно воды для каждого растения. Избыток дождей по-прежнему ограничивает рост.",
+
   "Edible plants": "Пищевые растения",
   "Can I grow…?": "Можно ли выращивать…?",
   "Hidden by your current filters.": "Скрыто текущими фильтрами.",
@@ -2068,6 +2086,9 @@ const RU = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Биологический азотфиксатор: обогащает деградированные почвы атмосферным азотом",
 };
 const ID = {
+  "I’ll water the plants": "Saya akan menyiram",
+  "Assumes enough watering for each plant. Excess rain still matters.": "Analisis mengasumsikan cukup air untuk setiap tanaman. Hujan berlebih tetap membatasi pertumbuhan.",
+
   "Edible plants": "Tanaman pangan",
   "Can I grow…?": "Bisakah saya menanam…?",
   "Hidden by your current filters.": "Disembunyikan oleh filter saat ini.",
@@ -2445,6 +2466,9 @@ const ID = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Pengikat nitrogen biologis: memperkaya tanah terdegradasi dengan nitrogen atmosfer",
 };
 const HI = {
+  "I’ll water the plants": "मैं पानी दूँगा",
+  "Assumes enough watering for each plant. Excess rain still matters.": "विश्लेषण मानता है कि हर पौधे को पर्याप्त पानी मिलेगा। अधिक बारिश का असर फिर भी रहेगा।",
+
   "Edible plants": "खाद्य पौधे",
   "Can I grow…?": "क्या मैं उगा सकता हूँ…?",
   "Hidden by your current filters.": "वर्तमान फ़िल्टर से छिपा हुआ है।",
@@ -2822,6 +2846,9 @@ const HI = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "जैविक नाइट्रोजन स्थिरीकरण: वायुमंडलीय नाइट्रोजन से निम्नीकृत मिट्टी को समृद्ध करता है",
 };
 const DE = {
+  "I’ll water the plants": "Ich werde gießen",
+  "Assumes enough watering for each plant. Excess rain still matters.": "Die Analyse nimmt ausreichend Wasser für jede Pflanze an. Zu viel Regen bleibt ein begrenzender Faktor.",
+
   "Edible plants": "Nahrungspflanzen",
   "Can I grow…?": "Kann ich … anbauen?",
   "Hidden by your current filters.": "Durch aktuelle Filter ausgeblendet.",
@@ -3199,6 +3226,9 @@ const DE = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Biologischer Stickstofffixierer: reichert degradierte Böden mit Luftstickstoff an",
 };
 const SW = {
+  "I’ll water the plants": "Nitamwagilia",
+  "Assumes enough watering for each plant. Excess rain still matters.": "Uchambuzi unachukulia kila mmea utapata maji ya kutosha. Mvua nyingi bado zinaweza kuzuia ukuaji.",
+
   "Edible plants": "Mimea ya chakula",
   "Can I grow…?": "Je, ninaweza kupanda…?",
   "Hidden by your current filters.": "Imefichwa na vichujio vya sasa.",
@@ -3577,6 +3607,9 @@ const SW = {
 };
 
 const TR = {
+  "I’ll water the plants": "Sulama yapacağım",
+  "Assumes enough watering for each plant. Excess rain still matters.": "Analiz her bitki için yeterli su sağlandığını varsayar. Aşırı yağış yine sınırlayıcıdır.",
+
   "Edible plants": "Gıda bitkileri",
   "Can I grow…?": "Yetiştirebilir miyim…?",
   "Hidden by your current filters.": "Mevcut filtreleriniz tarafından gizleniyor.",

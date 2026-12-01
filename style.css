@@ -960,3 +960,5 @@ html, body { margin: 0; height: 100%; background: #0a0d0b; color: var(--text); }
   .chips-row [data-edible] { min-height: 38px; padding: 0 13px; }
   .search-reason { font-size: 13px; }
 }
+
+.watering-note { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
