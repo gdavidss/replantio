@@ -8,6 +8,7 @@ const {webkit,devices}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
  await page.waitForFunction(()=>window.canopy?.inspectViewport);
  await page.waitForSelector('.locate-btn .glisse-surface',{state:'attached'});
  await page.click('#grow-btn');
+ await page.waitForSelector('#grow-spotlight');
  const read=()=>page.locator('.bar .lg-input, #grow-spotlight, .locate-btn .glisse-surface').evaluateAll(es=>es.map(e=>({bg:getComputedStyle(e).backgroundColor,image:getComputedStyle(e).backgroundImage,filter:getComputedStyle(e).backdropFilter})));
  const normal=await read();assert.equal(normal.length,3);normal.forEach(s=>assert(s.bg.startsWith('rgba(5, 18, 12,')));
  await page.emulateMedia({contrast:'more'});
