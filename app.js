@@ -3,14 +3,13 @@ import { growthMarkup, detailLabel } from "./species-presentation.js";
 import { getVisitorLocation } from "./visitor-location.js";
 import { matchesUse, ediblePreset, safeContext, MODEL_VERSION, APP_VERSION } from "./discovery.js";
 import { aggregateClimate, applyClimateDelta, scoreSpecies, tiebreakScore, grade, gradeColor, monthlyDaylengths, monthlySlopeSolarFactors, monthlyFlatInsolation, maxSoilDepthCm, aggregateSoilProfile, normalizeSearch, koppenGeigerClass, KOPPEN_DESCRIPTIONS, establishmentStrategy, sowingWindow, csvEscape } from "./scoring.js";
-import { DICTS, LANGS, NAMES, LOCALES, MONTHS_ALL } from "./i18n.js";
+import { DICTS, LANGS, NAMES, LOCALES, MONTHS_ALL, currentLanguage } from "./i18n.js";
 import { CLASSES, projection, maturityYears, co2eKgPerTree, co2eTonsPerHa, height, dbhCm, crownDiameterM, crownDisplayM, standDisplay, STEMS_PER_HA } from "./growth.js";
 
 const $ = s => document.querySelector(s);
 // ---------- language: browser-detected, dictionary module ----------
-const navLang = (navigator.language || "en").slice(0, 2).toLowerCase();
-const storedLang = localStorage.getItem("lang");
-const LANG = LANGS.includes(storedLang) ? storedLang : (LANGS.includes(navLang) ? navLang : "en");
+const LANG = currentLanguage();
+document.documentElement.lang = LANG;
 const LOCALE = LOCALES[LANG];
 const DICT = DICTS[LANG];
 const tr = s => DICT?.[s] ?? s;

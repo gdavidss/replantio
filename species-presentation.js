@@ -1,3 +1,4 @@
+import {DICTS} from './i18n.js';
 import { CLASSES, projection, crownDisplayM } from './growth.js';
 const translations = {
   pt: {
@@ -23,7 +24,7 @@ const translations = {
     'Prices recorded': 'Fiyat kayıt tarihi', 'Planting material': 'Dikim materyali',
   },
 };
-export const detailLabel = (key, lang) => translations[lang]?.[key] ?? key;
+export const detailLabel = (key, lang) => DICTS[lang]?.[key] ?? translations[lang]?.[key] ?? key;
 export function growthMarkup(sp, lang = 'en') {
   const t = key => detailLabel(key, lang);
   const cls = CLASSES[sp.gclass];

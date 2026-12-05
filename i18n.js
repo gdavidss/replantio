@@ -1,6 +1,24 @@
 // Replantio translations. Keys are the English strings used in app.js.
 // Every language dict must cover the same keys; scripts/check_i18n.mjs verifies parity.
 const PT = {
+  "Can I grow here?": "Posso plantar aqui?",
+  "Search plants in this map view": "Buscar plantas nesta região do mapa",
+  "Close plant search": "Fechar busca de plantas",
+  "Gathering data…": "Coletando dados…",
+  "Zoom in to a city or neighborhood to check plants here.": "Aproxime o mapa de uma cidade ou bairro para consultar as plantas.",
+  "Zoom in here": "Aproximar aqui",
+  "Couldn’t load growing conditions for this view.": "Não foi possível carregar as condições de cultivo desta região.",
+  "The center of this view may be water. Move the map onto land and search again.": "O centro desta região pode estar na água. Mova o mapa para terra firme e busque novamente.",
+  "No matching plants in our database. Try a common or scientific name.": "Nenhuma planta encontrada. Tente um nome popular ou científico.",
+  "Select area to see soil profile": "Selecione uma área para ver o perfil do solo",
+  "Planting material": "Material de plantio",
+  "Planting season": "Época de plantio",
+  "Year-round": "O ano todo",
+  "Estimated growth": "Crescimento estimado",
+  "Height (m)": "Altura (m)",
+  "Years after planting": "Anos após o plantio",
+  "Canopy width at 20 years": "Largura da copa aos 20 anos",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "Estimativa para este grupo de crescimento. O crescimento real depende do local e dos cuidados.",
   "I’ll water the plants": "Vou regar",
   "Assumes enough watering for each plant. Excess rain still matters.": "A análise considera água suficiente para cada planta. Excesso de chuva ainda limita o cultivo.",
 
@@ -325,6 +343,24 @@ const PT = {
 };
 
 const ES = {
+  "Can I grow here?": "¿Puedo plantar aquí?",
+  "Search plants in this map view": "Buscar plantas en esta vista del mapa",
+  "Close plant search": "Cerrar búsqueda de plantas",
+  "Gathering data…": "Recopilando datos…",
+  "Zoom in to a city or neighborhood to check plants here.": "Acerca el mapa a una ciudad o barrio para consultar las plantas.",
+  "Zoom in here": "Acercar aquí",
+  "Couldn’t load growing conditions for this view.": "No se pudieron cargar las condiciones de cultivo de esta zona.",
+  "The center of this view may be water. Move the map onto land and search again.": "El centro de esta vista podría estar en el agua. Mueve el mapa a tierra firme y vuelve a buscar.",
+  "No matching plants in our database. Try a common or scientific name.": "No se encontraron plantas. Prueba con un nombre común o científico.",
+  "Select area to see soil profile": "Selecciona un área para ver el perfil del suelo",
+  "Planting material": "Material de plantación",
+  "Planting season": "Época de plantación",
+  "Year-round": "Todo el año",
+  "Estimated growth": "Crecimiento estimado",
+  "Height (m)": "Altura (m)",
+  "Years after planting": "Años desde la plantación",
+  "Canopy width at 20 years": "Ancho de copa a los 20 años",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "Estimación ilustrativa para este grupo de crecimiento. El crecimiento real depende del lugar y los cuidados.",
   "I’ll water the plants": "Voy a regar",
   "Assumes enough watering for each plant. Excess rain still matters.": "El análisis supone agua suficiente para cada planta. El exceso de lluvia sigue limitando el cultivo.",
 
@@ -635,6 +671,24 @@ const ES = {
 };
 
 const FR = {
+  "Can I grow here?": "Puis-je planter ici ?",
+  "Search plants in this map view": "Rechercher des plantes dans cette zone de la carte",
+  "Close plant search": "Fermer la recherche de plantes",
+  "Gathering data…": "Collecte des données…",
+  "Zoom in to a city or neighborhood to check plants here.": "Zoomez sur une ville ou un quartier pour consulter les plantes.",
+  "Zoom in here": "Zoomer ici",
+  "Couldn’t load growing conditions for this view.": "Impossible de charger les conditions de culture de cette zone.",
+  "The center of this view may be water. Move the map onto land and search again.": "Le centre de cette vue pourrait se trouver dans l’eau. Déplacez la carte sur la terre ferme et relancez la recherche.",
+  "No matching plants in our database. Try a common or scientific name.": "Aucune plante trouvée. Essayez un nom courant ou scientifique.",
+  "Select area to see soil profile": "Sélectionnez une zone pour voir le profil du sol",
+  "Planting material": "Matériel de plantation",
+  "Planting season": "Période de plantation",
+  "Year-round": "Toute l’année",
+  "Estimated growth": "Croissance estimée",
+  "Height (m)": "Hauteur (m)",
+  "Years after planting": "Années après la plantation",
+  "Canopy width at 20 years": "Largeur du houppier à 20 ans",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "Estimation indicative pour ce groupe de croissance. La croissance réelle dépend du lieu et des soins.",
   "I’ll water the plants": "Je vais arroser",
   "Assumes enough watering for each plant. Excess rain still matters.": "L’analyse suppose un arrosage suffisant pour chaque plante. L’excès de pluie reste limitant.",
 
@@ -946,6 +1000,24 @@ const FR = {
 
 // placeholders: filled with native-quality translations (zh ja ru id hi de sw)
 const ZH = {
+  "Can I grow here?": "这里能种吗？",
+  "Search plants in this map view": "搜索当前地图区域的植物",
+  "Close plant search": "关闭植物搜索",
+  "Gathering data…": "正在收集数据…",
+  "Zoom in to a city or neighborhood to check plants here.": "放大到城市或街区，查看这里适合种植的植物。",
+  "Zoom in here": "放大此处",
+  "Couldn’t load growing conditions for this view.": "无法加载此区域的种植条件。",
+  "The center of this view may be water. Move the map onto land and search again.": "当前视图的中心可能位于水域。请将地图移至陆地后重新搜索。",
+  "No matching plants in our database. Try a common or scientific name.": "未找到匹配的植物。请尝试常用名或学名。",
+  "Select area to see soil profile": "选择区域以查看土壤剖面",
+  "Planting material": "种植材料",
+  "Planting season": "种植季节",
+  "Year-round": "全年",
+  "Estimated growth": "预估生长",
+  "Height (m)": "高度（米）",
+  "Years after planting": "种植后的年数",
+  "Canopy width at 20 years": "20年后的树冠宽度",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "此生长类别的示意估算。实际生长取决于地点和养护。",
   "I’ll water the plants": "我会浇水",
   "Assumes enough watering for each plant. Excess rain still matters.": "分析假设每种植物都能获得足够的水。降雨过多仍会限制生长。",
 
@@ -1326,6 +1398,24 @@ const ZH = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "生物固氮植物：利用大气中的氮丰富退化土壤",
 };
 const JA = {
+  "Can I grow here?": "ここで育てられる？",
+  "Search plants in this map view": "表示中の地図の範囲で植物を検索",
+  "Close plant search": "植物検索を閉じる",
+  "Gathering data…": "データを取得中…",
+  "Zoom in to a city or neighborhood to check plants here.": "都市や地区まで地図を拡大して、育てられる植物を確認してください。",
+  "Zoom in here": "ここを拡大",
+  "Couldn’t load growing conditions for this view.": "この範囲の栽培条件を読み込めませんでした。",
+  "The center of this view may be water. Move the map onto land and search again.": "表示範囲の中心が水域の可能性があります。地図を陸地に移動して、もう一度検索してください。",
+  "No matching plants in our database. Try a common or scientific name.": "該当する植物が見つかりません。一般名や学名で検索してください。",
+  "Select area to see soil profile": "土壌断面を見るには範囲を選択",
+  "Planting material": "植え付け材料",
+  "Planting season": "植え付け時期",
+  "Year-round": "通年",
+  "Estimated growth": "推定成長",
+  "Height (m)": "高さ（m）",
+  "Years after planting": "植え付けからの年数",
+  "Canopy width at 20 years": "20年後の樹冠幅",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "この成長グループの参考推定です。実際の成長は場所と管理によって異なります。",
   "I’ll water the plants": "水やりをします",
   "Assumes enough watering for each plant. Excess rain still matters.": "各植物に十分な水を与えると仮定します。雨が多すぎる場合の制約は残ります。",
 
@@ -1706,6 +1796,24 @@ const JA = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "生物学的窒素固定植物：大気中の窒素を取り込み荒廃した土壌を肥沃化",
 };
 const RU = {
+  "Can I grow here?": "Можно ли выращивать здесь?",
+  "Search plants in this map view": "Поиск растений в этой области карты",
+  "Close plant search": "Закрыть поиск растений",
+  "Gathering data…": "Сбор данных…",
+  "Zoom in to a city or neighborhood to check plants here.": "Приблизьте карту до города или района, чтобы проверить растения.",
+  "Zoom in here": "Приблизить здесь",
+  "Couldn’t load growing conditions for this view.": "Не удалось загрузить условия выращивания для этой области.",
+  "The center of this view may be water. Move the map onto land and search again.": "Центр этой области может находиться в воде. Переместите карту на сушу и повторите поиск.",
+  "No matching plants in our database. Try a common or scientific name.": "Растения не найдены. Попробуйте обычное или научное название.",
+  "Select area to see soil profile": "Выберите участок, чтобы увидеть профиль почвы",
+  "Planting material": "Посадочный материал",
+  "Planting season": "Сезон посадки",
+  "Year-round": "Круглый год",
+  "Estimated growth": "Ожидаемый рост",
+  "Height (m)": "Высота (м)",
+  "Years after planting": "Лет после посадки",
+  "Canopy width at 20 years": "Ширина кроны через 20 лет",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "Приблизительная оценка для этой группы роста. Фактический рост зависит от места и ухода.",
   "I’ll water the plants": "Я буду поливать",
   "Assumes enough watering for each plant. Excess rain still matters.": "Расчёт предполагает достаточно воды для каждого растения. Избыток дождей по-прежнему ограничивает рост.",
 
@@ -2086,6 +2194,24 @@ const RU = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Биологический азотфиксатор: обогащает деградированные почвы атмосферным азотом",
 };
 const ID = {
+  "Can I grow here?": "Bisa ditanam di sini?",
+  "Search plants in this map view": "Cari tanaman di area peta ini",
+  "Close plant search": "Tutup pencarian tanaman",
+  "Gathering data…": "Mengumpulkan data…",
+  "Zoom in to a city or neighborhood to check plants here.": "Perbesar peta ke kota atau lingkungan untuk memeriksa tanaman di sini.",
+  "Zoom in here": "Perbesar di sini",
+  "Couldn’t load growing conditions for this view.": "Kondisi tumbuh untuk area ini tidak dapat dimuat.",
+  "The center of this view may be water. Move the map onto land and search again.": "Titik tengah tampilan ini mungkin berada di perairan. Geser peta ke daratan lalu cari lagi.",
+  "No matching plants in our database. Try a common or scientific name.": "Tidak ada tanaman yang cocok. Coba nama umum atau ilmiah.",
+  "Select area to see soil profile": "Pilih area untuk melihat profil tanah",
+  "Planting material": "Bahan tanam",
+  "Planting season": "Musim tanam",
+  "Year-round": "Sepanjang tahun",
+  "Estimated growth": "Perkiraan pertumbuhan",
+  "Height (m)": "Tinggi (m)",
+  "Years after planting": "Tahun setelah penanaman",
+  "Canopy width at 20 years": "Lebar tajuk pada usia 20 tahun",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "Perkiraan ilustratif untuk kelompok pertumbuhan ini. Pertumbuhan sebenarnya bergantung pada lokasi dan perawatan.",
   "I’ll water the plants": "Saya akan menyiram",
   "Assumes enough watering for each plant. Excess rain still matters.": "Analisis mengasumsikan cukup air untuk setiap tanaman. Hujan berlebih tetap membatasi pertumbuhan.",
 
@@ -2466,6 +2592,24 @@ const ID = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Pengikat nitrogen biologis: memperkaya tanah terdegradasi dengan nitrogen atmosfer",
 };
 const HI = {
+  "Can I grow here?": "क्या यहाँ उगा सकते हैं?",
+  "Search plants in this map view": "मानचित्र के इस क्षेत्र में पौधे खोजें",
+  "Close plant search": "पौधों की खोज बंद करें",
+  "Gathering data…": "डेटा जुटाया जा रहा है…",
+  "Zoom in to a city or neighborhood to check plants here.": "यहाँ के पौधों की जाँच के लिए मानचित्र को शहर या मोहल्ले तक ज़ूम करें।",
+  "Zoom in here": "यहाँ ज़ूम करें",
+  "Couldn’t load growing conditions for this view.": "इस क्षेत्र की खेती की परिस्थितियाँ लोड नहीं हो सकीं।",
+  "The center of this view may be water. Move the map onto land and search again.": "इस दृश्य का केंद्र पानी में हो सकता है। मानचित्र को ज़मीन पर ले जाएँ और फिर खोजें।",
+  "No matching plants in our database. Try a common or scientific name.": "कोई मेल खाता पौधा नहीं मिला। सामान्य या वैज्ञानिक नाम से खोजें।",
+  "Select area to see soil profile": "मिट्टी की प्रोफ़ाइल देखने के लिए क्षेत्र चुनें",
+  "Planting material": "रोपण सामग्री",
+  "Planting season": "रोपण का मौसम",
+  "Year-round": "साल भर",
+  "Estimated growth": "अनुमानित वृद्धि",
+  "Height (m)": "ऊँचाई (मी)",
+  "Years after planting": "रोपण के बाद के वर्ष",
+  "Canopy width at 20 years": "20 वर्ष में छत्र की चौड़ाई",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "इस वृद्धि समूह के लिए सांकेतिक अनुमान। वास्तविक वृद्धि स्थान और देखभाल पर निर्भर करती है।",
   "I’ll water the plants": "मैं पानी दूँगा",
   "Assumes enough watering for each plant. Excess rain still matters.": "विश्लेषण मानता है कि हर पौधे को पर्याप्त पानी मिलेगा। अधिक बारिश का असर फिर भी रहेगा।",
 
@@ -2846,6 +2990,24 @@ const HI = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "जैविक नाइट्रोजन स्थिरीकरण: वायुमंडलीय नाइट्रोजन से निम्नीकृत मिट्टी को समृद्ध करता है",
 };
 const DE = {
+  "Can I grow here?": "Kann ich hier pflanzen?",
+  "Search plants in this map view": "Pflanzen in diesem Kartenausschnitt suchen",
+  "Close plant search": "Pflanzensuche schließen",
+  "Gathering data…": "Daten werden gesammelt…",
+  "Zoom in to a city or neighborhood to check plants here.": "Zoome auf eine Stadt oder ein Viertel, um geeignete Pflanzen zu prüfen.",
+  "Zoom in here": "Hier hineinzoomen",
+  "Couldn’t load growing conditions for this view.": "Die Anbaubedingungen für diesen Bereich konnten nicht geladen werden.",
+  "The center of this view may be water. Move the map onto land and search again.": "Die Mitte dieses Ausschnitts liegt möglicherweise im Wasser. Verschiebe die Karte auf Land und suche erneut.",
+  "No matching plants in our database. Try a common or scientific name.": "Keine passenden Pflanzen gefunden. Versuche einen gebräuchlichen oder wissenschaftlichen Namen.",
+  "Select area to see soil profile": "Fläche auswählen, um das Bodenprofil zu sehen",
+  "Planting material": "Pflanzmaterial",
+  "Planting season": "Pflanzzeit",
+  "Year-round": "Ganzjährig",
+  "Estimated growth": "Geschätztes Wachstum",
+  "Height (m)": "Höhe (m)",
+  "Years after planting": "Jahre nach der Pflanzung",
+  "Canopy width at 20 years": "Kronenbreite nach 20 Jahren",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "Beispielhafte Schätzung für diese Wachstumsgruppe. Das tatsächliche Wachstum hängt vom Standort und der Pflege ab.",
   "I’ll water the plants": "Ich werde gießen",
   "Assumes enough watering for each plant. Excess rain still matters.": "Die Analyse nimmt ausreichend Wasser für jede Pflanze an. Zu viel Regen bleibt ein begrenzender Faktor.",
 
@@ -3226,6 +3388,24 @@ const DE = {
   "Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen": "Biologischer Stickstofffixierer: reichert degradierte Böden mit Luftstickstoff an",
 };
 const SW = {
+  "Can I grow here?": "Naweza kupanda hapa?",
+  "Search plants in this map view": "Tafuta mimea katika eneo hili la ramani",
+  "Close plant search": "Funga utafutaji wa mimea",
+  "Gathering data…": "Inakusanya data…",
+  "Zoom in to a city or neighborhood to check plants here.": "Kuza ramani hadi mji au mtaa ili kukagua mimea hapa.",
+  "Zoom in here": "Kuza hapa",
+  "Couldn’t load growing conditions for this view.": "Imeshindwa kupakia hali za ukuaji za eneo hili.",
+  "The center of this view may be water. Move the map onto land and search again.": "Katikati ya mwonekano huu kunaweza kuwa majini. Sogeza ramani kwenye nchi kavu kisha utafute tena.",
+  "No matching plants in our database. Try a common or scientific name.": "Hakuna mimea inayolingana. Jaribu jina la kawaida au la kisayansi.",
+  "Select area to see soil profile": "Chagua eneo ili kuona tabaka za udongo",
+  "Planting material": "Nyenzo za kupandia",
+  "Planting season": "Msimu wa kupanda",
+  "Year-round": "Mwaka mzima",
+  "Estimated growth": "Ukuaji unaokadiriwa",
+  "Height (m)": "Urefu (m)",
+  "Years after planting": "Miaka baada ya kupanda",
+  "Canopy width at 20 years": "Upana wa taji baada ya miaka 20",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "Makadirio ya mfano kwa kundi hili la ukuaji. Ukuaji halisi hutegemea eneo na utunzaji.",
   "I’ll water the plants": "Nitamwagilia",
   "Assumes enough watering for each plant. Excess rain still matters.": "Uchambuzi unachukulia kila mmea utapata maji ya kutosha. Mvua nyingi bado zinaweza kuzuia ukuaji.",
 
@@ -3607,6 +3787,24 @@ const SW = {
 };
 
 const TR = {
+  "Can I grow here?": "Burada yetiştirebilir miyim?",
+  "Search plants in this map view": "Haritanın bu bölümünde bitki ara",
+  "Close plant search": "Bitki aramasını kapat",
+  "Gathering data…": "Veriler toplanıyor…",
+  "Zoom in to a city or neighborhood to check plants here.": "Buradaki bitkileri kontrol etmek için haritayı bir şehre veya mahalleye yakınlaştırın.",
+  "Zoom in here": "Buraya yakınlaştır",
+  "Couldn’t load growing conditions for this view.": "Bu bölgenin yetiştirme koşulları yüklenemedi.",
+  "The center of this view may be water. Move the map onto land and search again.": "Bu görünümün merkezi su üzerinde olabilir. Haritayı karaya kaydırıp yeniden arayın.",
+  "No matching plants in our database. Try a common or scientific name.": "Eşleşen bitki bulunamadı. Yaygın veya bilimsel bir ad deneyin.",
+  "Select area to see soil profile": "Toprak profilini görmek için alan seçin",
+  "Planting material": "Dikim materyali",
+  "Planting season": "Dikim dönemi",
+  "Year-round": "Yıl boyunca",
+  "Estimated growth": "Tahmini büyüme",
+  "Height (m)": "Boy (m)",
+  "Years after planting": "Dikimden sonraki yıllar",
+  "Canopy width at 20 years": "20 yaşında taç genişliği",
+  "Illustrative estimate for this growth group. Actual growth depends on the site and care.": "Bu büyüme grubu için örnek tahmin. Gerçek büyüme, yere ve bakıma bağlıdır.",
   "I’ll water the plants": "Sulama yapacağım",
   "Assumes enough watering for each plant. Excess rain still matters.": "Analiz her bitki için yeterli su sağlandığını varsayar. Aşırı yağış yine sınırlayıcıdır.",
 
@@ -4011,3 +4209,11 @@ export const MONTHS_ALL = {
   es: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
   fr: ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Aoû", "Sep", "Oct", "Nov", "Déc"],
 };
+
+// Shared by vanilla UI and React islands. Language changes reload the app.
+export function currentLanguage() {
+  const saved = localStorage.getItem("lang");
+  const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
+  return LANGS.includes(saved) ? saved : LANGS.includes(browser) ? browser : "en";
+}
+export const translate = (key, lang) => DICTS[lang]?.[key] ?? key;

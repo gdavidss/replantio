@@ -7,6 +7,7 @@ These are explicit user preferences from the local Glisse prototype work. Apply 
 - Keep the current winding-path Replantio mark and Oficina wordmark. Never restore the old canopy/tree logo.
 - Keep Avenir for interface text. Use regular weight for controls, search, and result names; do not add bold to improve contrast.
 - Use actual Glisse components with visible transparency and refraction. Avoid milky, pale, heavily frosted surfaces.
+- Honor reduced-transparency and increased-contrast preferences with solid dark green surfaces; never layer dark glass over a white system Canvas that turns it gray.
 - Default controls and analysis to dark transparent glass with clear light text and icons. Apply this consistently to hints, About, map zoom/location controls, and popups.
 - The user-selected popup preset below is an explicit exception to the low-blur default.
 - Preserve the MCBR mark's red color; use its light wordmark on dark surfaces.
@@ -18,6 +19,11 @@ These are explicit user preferences from the local Glisse prototype work. Apply 
 - Controls: edge highlight 0.36. Analysis: edge highlight 0.25.
 - Other popups: bend -0.30, depth 0.26, dispersion 1.45, magnification 1.00, blur 4.5 px, opacity 0.30, highlight 0.34.
 - Reset must use these user-approved defaults. Preserve other saved settings when adopting a specifically requested change.
+
+## Localization
+- Every user-facing feature must use the selected app language in all supported languages, including React islands, placeholders, accessible labels, loading/error states, details, charts, and dates.
+- Reuse the central i18n dictionaries and shared language resolver. Do not hardcode English or pass an English locale into localized UI. Preserve scientific names and use available localized common names.
+- Run translation parity and localized browser checks when adding or changing UI copy.
 
 ## Search is separate from drawing
 - “Can I grow…?” replaces the Import toolbar action and opens centered Spotlight-style plant search.
