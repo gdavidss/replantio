@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b100c">
+<meta name="theme-color" content="#f4f5f0">
 <title>Replantio</title>
 <meta name="description" content="Desenhe uma área em qualquer lugar do mundo e veja o que plantar, quanto rende e como cresce.">
 <meta property="og:title" content="Replantio">
@@ -14,18 +14,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://replantio.com/og.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="legacy.css">
+<link rel="stylesheet" href="glisse.css?v=plant-cards-13">
+<link rel="stylesheet" href="project-share.css">
+<link rel="icon" type="image/svg+xml" href="assets/brand/mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 </head>
-<body>
-<div id="map"></div>
+<body data-theme="light">
+<div id="map" data-glisse-backdrop></div>
 
 <header class="bar">
-  <div class="brand" role="button" tabindex="0" style="cursor:pointer">
-    <img src="assets/logo.png" alt="" width="20" height="20" style="border-radius:5px">
-    <span>Replantio</span>
+  <div class="brand" role="button" tabindex="0" aria-label="Replantio" style="cursor:pointer">
+    <img class="brand-mark" src="assets/brand/mark.svg" alt="" width="26" height="26">
+    <span><img class="brand-wordmark" src="assets/brand/wordmark-light.svg" alt="" width="104" height="32"></span>
   </div>
   <div class="search">
     <input id="geo-input" type="search" placeholder="Search a city or place" autocomplete="off" spellcheck="false">
@@ -38,10 +40,6 @@
   <button id="radar-btn" title="Find plantable land">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m21 21-5-5"/><path d="M10.5 13.5V9.8c0-1.8 1.4-3.3 3.2-3.3-.1 1.9-1.5 3.3-3.2 3.3zm0 0c0-1.5-1.2-2.7-2.7-2.7 0 1.5 1.2 2.7 2.7 2.7z" fill="currentColor" stroke="none"/></svg>
     <span id="radar-label"></span>
-  </button>
-  <button id="import-btn" title="Import area">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>
-    <span id="import-label"></span>
   </button>
   <input id="import-input" type="file" accept=".geojson,.json,.kml,.zip" hidden>
   <button id="lang-btn" title="Idioma / Language"></button>
@@ -60,8 +58,9 @@
 </aside>
 
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="glisse-bundle.js?v=plant-cards-13"></script>
 </body>
 </html>

@@ -1,0 +1,250 @@
+/* Theme through Glisse's public tokens; keep the existing Replantio layout. */
+body[data-theme="light"] {
+  --lg-foreground: #10281d;
+  --lg-muted: #405449;
+  --lg-fill: #0b6b3a;
+  --lg-on: #0b6b3a;
+  --lg-glass: rgb(244 247 238 / .26);
+  --lg-glass-clear: rgb(244 247 238 / var(--glass-tune-opacity, .30));
+  --lg-glass-bend: .65;
+  --lg-glass-depth: .12;
+  --lg-glass-dispersion: .5;
+  --lg-rim-shine: .7;
+  --lg-field-glass: rgb(244 247 238 / .28);
+  --lg-field-glass-active: rgb(235 243 222 / .45);
+  --lg-placeholder: #405449;
+  --lg-blur: 5px;
+  --lg-press-stretch: none;
+}
+[hidden] { display: none !important; }
+.bar { gap: 10px; }
+.brand-island { flex: none; }
+.action-icon { display: flex; align-items: center; }
+.action-icon svg { width: 17px; height: 17px; }
+.search { width: 290px; }
+.search input { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border: 0; }
+#panel {
+  position: fixed; top: 72px; right: 16px;
+  border-radius: 24px; overflow-y: auto;
+  --lg-glass-clear: rgb(244 247 238 / .38);
+  --lg-blur: 9px;
+}
+/* One reading surface: no contrasting header block. */
+.p-head { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#panel[data-scrolled] .p-head { background: rgb(240 244 234 / .32); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.panel-fade { display: none; }
+#draw-btn.armed, #radar-btn.armed { --lg-field-glass: #b8d36b; --lg-foreground: #10281d; }
+#geo-results, #about, #langmenu { border-radius: 20px; }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .search { width: 250px; }
+}
+@media (max-width: 760px) {
+  .bar { gap: 6px; }
+  .brand-island { width: 36px; }
+  .search { width: auto; }
+  #panel { top: auto; left: 0; right: 0; bottom: 0; border-radius: 24px 24px 0 0; }
+  .bar #draw-btn, .bar #radar-btn, .bar #import-btn, .bar #lang-btn { padding-inline: 0; flex-shrink: 0; }
+  .bar #draw-label, .bar #radar-label, .bar #import-label { display: none; }
+}
+
+/* These are real Glisse panes behind app-owned content, with no opaque legacy fill. */
+.glisse-host {
+  isolation: isolate;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+}
+.glisse-surface-mount { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; }
+.glisse-surface { position: absolute; inset: 0; border-radius: inherit; --lg-blur: 9px; }
+#panel-content { background: transparent; }
+#panel .sp-sci, #panel .sp-meta { color: #233d2d; }
+
+/* Clear smoked glass: keep the image sharp and the controls bright. */
+.bar .lg-button, .bar .lg-input {
+  --lg-glass: rgb(5 18 12 / var(--glass-tune-opacity, .62));
+  --lg-foreground: #ffffff;
+  --lg-blur: .5px;
+  --lg-rim-shine: .65;
+  font-weight: 400;
+}
+.bar #draw-btn.armed, .bar #radar-btn.armed {
+  --lg-glass: rgb(184 211 107 / .94);
+  --lg-foreground: #10281d;
+}
+/* Avoid the library's adaptive placeholder blend fading into forest imagery. */
+.bar .lg-input input:placeholder-shown, .bar .lg-input .lg-input-icon { mix-blend-mode: normal; }
+.bar .lg-input input::placeholder, .bar .lg-input .lg-input-icon { color: #f0f5ee; opacity: 1; }
+.bar .lg-button:hover, .bar .lg-input:focus-within { --lg-glass: rgb(5 18 12 / var(--glass-tune-opacity, .74)); }
+.bar .lg-button:focus-visible { outline: 2px solid #d5eaaa; outline-offset: 3px; }
+
+/* Drawing instructions use the same clear, high-contrast glass as the controls. */
+#hint { color: #ffffff; font-weight: 400; }
+#hint .glisse-surface {
+  --lg-glass-clear: rgb(5 18 12 / var(--glass-tune-opacity, .62));
+  --lg-blur: .5px;
+  --lg-rim-shine: .65;
+}
+
+/* The analysis panel uses the same clear smoked glass, through every state. */
+#panel {
+  --lg-glass-clear: rgb(5 18 12 / var(--glass-tune-opacity, .74));
+  --lg-blur: .5px;
+  --lg-rim-shine: .65;
+  --text: #f6f9f4;
+  --muted: #e2ebdd;
+  --faint: #d1dfca;
+  --accent: #b8e690;
+  --accent-dim: rgb(184 230 144 / .16);
+  --line: rgb(238 247 231 / .18);
+  --line-2: rgb(238 247 231 / .32);
+  --paper: #14231a;
+  --amber: #f2c37c;
+  --water: #a6dcef;
+  --warn: #ffb5aa;
+  color: var(--text);
+  color-scheme: dark;
+}
+#panel[data-scrolled] .p-head { background: #0a1a10; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#panel .sp-sci, #panel .sp-meta { color: var(--muted); }
+#panel .sp-common, #panel .sp-search input { font-weight: 400; }
+#panel .chip-toggle.on, #panel .habit-seg .opt.on {
+  background: rgb(184 230 144 / .2);
+  border-color: rgb(184 230 144 / .55);
+  color: #efffe4;
+}
+#panel .panel-close:hover, #panel .panel-del:hover, #panel .panel-fb:hover { background: rgb(255 255 255 / .12); }
+#panel .sp-thumb { background: rgb(255 255 255 / .1); }
+#panel .fb-form textarea { background: rgb(0 0 0 / .25); color: var(--text); }
+#panel .load-step.active .lt { color: var(--text); background: none; animation: none; }
+#panel .load-step .dot { background: rgb(255 255 255 / .45); }
+#panel .load-step.active .dot, #panel .load-step.done .dot { background: var(--accent); }
+#panel .skel-fig, #panel .skel-row {
+  background-image: linear-gradient(100deg, rgb(255 255 255 / .035) 40%, rgb(255 255 255 / .08) 50%, rgb(255 255 255 / .035) 60%);
+}
+#panel .growth-grid { stroke: var(--line-2); }
+#panel .growth-area { fill: rgb(184 230 144 / .12); }
+#panel .rabs { background: rgb(184 230 144 / .18); }
+#panel .ropt { background: rgb(184 230 144 / .45); }
+
+#glass-debug {
+  position: fixed; z-index: 3000; left: 16px; top: 76px;
+  width: 310px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 92px); overflow: auto;
+  padding: 20px; border: 1px solid #526052; border-radius: 18px;
+  background: #102019; color: #f6f9f4; box-shadow: 0 10px 40px #0005;
+  font: 400 13px/1.45 'Avenir Next', Avenir, sans-serif;
+  --lg-fill: #b8d36b; --lg-foreground: #f6f9f4;
+}
+.debug-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.debug-heading h2 { font: inherit; font-size: 18px; margin: 0; }
+#glass-debug button, #glass-debug select { font: inherit; color: inherit; border: 1px solid #536452; border-radius: 8px; background: #203326; padding: 7px 10px; }
+#glass-debug button { cursor: pointer; }
+.debug-heading button { font-size: 22px !important; line-height: 1; }
+.debug-target { display: grid; gap: 6px; margin-bottom: 20px; }
+.debug-target select { width: 100%; }
+.debug-field { margin: 0 0 14px; }
+.debug-field > label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.debug-field output { color: #d3e6bc; font-variant-numeric: tabular-nums; }
+.debug-note { color: #c9d7c5; font-size: 12px; margin: 0 0 16px; }
+.debug-actions { display: flex; gap: 8px; }
+.debug-status { display: block; color: #d3e6bc; font-size: 12px; margin-top: 8px; }
+#glass-debug :focus-visible { outline: 2px solid #c2e28c; outline-offset: 3px; }
+@media (max-width: 760px) { #glass-debug { top: 64px; max-height: calc(100dvh - 80px); } }
+
+/* Every floating surface uses the same smoked-glass material. */
+.glisse-host {
+  --text: #f6f9f4; --muted: #e2ebdd; --faint: #d1dfca;
+  --accent: #b8e690; --paper: #14231a;
+  --line: rgb(238 247 231 / .18); --line-2: rgb(238 247 231 / .32);
+  color: var(--text);
+}
+.glisse-surface { --lg-glass-clear: rgb(5 18 12 / var(--glass-tune-opacity, .62)); }
+#geo-results li:hover, #geo-results li.active, #langmenu button:hover { background: rgb(255 255 255 / .12); }
+.leaflet-control-zoom { background: transparent; border: 0 !important; box-shadow: none !important; }
+.leaflet-control-zoom a.glisse-host, .locate-btn.glisse-host {
+  position: relative; background: transparent; color: #f6f9f4;
+  border: 0; border-radius: 12px; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.leaflet-control-zoom a.glisse-host { width: 36px; height: 36px; line-height: 36px; margin-top: 6px; }
+.leaflet-control-zoom a.leaflet-disabled { color: #a2b29c; }
+.debug-field-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.debug-field-top label { flex: 1; }
+#glass-debug .debug-reset-one { padding: 0; width: 28px; height: 28px; font-size: 19px; }
+#glass-debug .debug-reset-one:disabled { opacity: .35; cursor: default; }
+
+#panel { scrollbar-width: none; }
+#panel::-webkit-scrollbar { display: none; }
+
+#panel:has(.loading) { height: auto; }
+#panel:has(.loading) .p-body { padding-bottom: 22px; }
+#panel .loading { padding-top: 10px; gap: 12px; }
+#panel .load-elapsed { margin-top: 4px; }
+
+#grow-btn { white-space: nowrap; }
+@media (max-width: 1000px) and (min-width: 761px) { #grow-label { display: none; } }
+@media (max-width: 760px) {
+  #grow-btn { width: 40px; padding-inline: 0; flex-shrink: 0; }
+  #grow-label { display: none; }
+  .bar:has(#geo-input:focus) #grow-btn { display: none; }
+}
+.grow-overlay { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: start center; padding: min(18vh, 140px) 16px 20px; background: #0002; }
+#grow-spotlight {
+  width: 620px; max-width: calc(100vw - 32px); max-height: min(680px, 78dvh); overflow: auto;
+  border-radius: 24px; color: #f6f9f4; --lg-glass-clear: rgb(5 18 12 / var(--glass-tune-opacity, .74));
+  font: 400 15px/1.5 'Avenir Next', Avenir, sans-serif;
+  scrollbar-width: none;
+}
+.grow-search-row { display: flex; align-items: center; gap: 14px; padding: 22px 24px 14px; }
+#grow-search { min-width: 0; width: 100%; background: none; border: 0; outline: none; color: #fff; font: inherit; font-size: 24px; font-weight: 400; }
+#grow-search::placeholder { color: #edf3e9; opacity: 1; }
+.grow-close { font: inherit; font-size: 25px; background: none; color: #fff; border: 0; cursor: pointer; }
+.grow-context { padding: 0 24px 18px; color: #f0f5ec; font-size: 13px; border-bottom: 1px solid #ffffff25; }
+.grow-context span { display: block; color: #d4e1cc; font-size: 12px; }
+.grow-results { padding: 6px 12px 12px; }
+.grow-message { padding: 18px 12px; margin: 0; color: #f0f5ec; }
+.grow-caveat { padding: 6px 12px; font-size: 12px; color: #e4d5ac; }
+.grow-result { display: flex; align-items: center; justify-content: space-between; width: 100%; text-align: left; gap: 20px; padding: 13px 12px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; font-weight: 400; cursor: pointer; }
+.grow-result:hover, .grow-result:focus-visible, .grow-result[aria-expanded=true] { background: #ffffff14; }
+.grow-name span { display: block; font-size: 12px; color: #d4e1cc; font-style: italic; }
+.grow-grade { font-size: 12px; color: #c5ec9c; text-align: right; max-width: 45%; }
+.grow-grade.limited { color: #f0c5a6; }
+.grow-detail { padding: 0 12px 14px; font-size: 13px; }
+.grow-detail p { margin: 10px 0; }
+.grow-detail button, .grow-message button { display: block; background: #ffffff15; border: 1px solid #ffffff40; border-radius: 9px; color: #f6f9f4; padding: 8px 12px; font: inherit; cursor: pointer; margin-top: 12px; }
+#grow-spotlight :focus-visible { outline: 2px solid #b8d36b; outline-offset: 2px; }
+@media (max-width: 760px) { .grow-overlay { padding-top: 72px; } #grow-spotlight { max-height: calc(100dvh - 96px); } #grow-search { font-size: 21px; } .grow-search-row { padding-inline: 18px; } }
+.leaflet-control-zoom { overflow: visible; }
+.leaflet-touch .leaflet-control-zoom a.glisse-host { border-radius: 12px; }
+.grow-search-row { padding-block: 22px; }
+#grow-search:focus-visible { outline: none; }
+.grow-gathering { display: flex; align-items: center; gap: 12px; padding: 10px 12px 14px; color: #edf3e9; }
+.grow-gathering .pxg i { background: #d7edb9; }
+#grow-spotlight { --text: #f6f9f4; --muted: #d4e1cc; --accent: #c5ec9c; --paper: #14231a; }
+.grow-facts { margin: 12px 0; }
+.grow-facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
+.grow-facts dt { color: #d4e1cc; }
+.grow-facts dd { margin: 0; text-align: right; }
+#grow-spotlight .growth-grid { stroke: #ffffff30; }
+#grow-spotlight .growth-area { fill: #b8d36b15; }
+#sim .sim-info { position: relative; }
+#sim .sim-info summary { cursor: pointer; list-style: none; font-size: 19px; }
+#sim .sim-info summary::-webkit-details-marker { display: none; }
+#sim .sim-info > div { position: absolute; bottom: 40px; right: -35px; width: 270px; max-width: 75vw; background: #102019f5; border: 1px solid #ffffff30; border-radius: 12px; padding: 14px; white-space: normal; font-size: 12px; }
+#sim .sim-info .sim-note { display: block; margin-top: 8px; }
+#sim .sim-info .sim-label { white-space: normal; }
+#sim .sim-year { white-space: nowrap; }
+.grow-result { gap: 14px; }
+.grow-photo { display: grid; place-items: center; flex: 0 0 52px; width: 52px; height: 52px; overflow: hidden; border-radius: 10px; background: #ffffff0c; color: #bfd3b4; }
+.grow-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.grow-photo svg { width: 25px; height: 25px; }
+.grow-name { flex: 1; min-width: 0; }
+.grow-grade { flex-shrink: 0; max-width: 33%; }
+.grow-detail .grow-soil-prompt { display: flex; align-items: center; gap: 9px; width: 100%; padding: 12px 0; margin: 4px 0 0; border: 0; border-radius: 0; background: none; color: #d6edbd; text-align: left; }
+.grow-soil-prompt span { margin-left: auto; }
+.grow-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 12px; }
+.grow-facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 12px 14px; border-radius: 10px; background: #ffffff08; }
+.grow-facts dd { font-size: 16px; text-align: left; }
+.grow-facts dt { font-size: 11px; color: #c6d2bf; }
+@media (max-width: 480px) { .grow-photo { width: 44px; height: 44px; flex-basis: 44px; } .grow-result { gap: 10px; } .grow-facts dd { font-size: 14px; } }

@@ -1,3 +1,6 @@
+import { scanLand } from "./land-scan.js";
+import { growthMarkup, detailLabel } from "./species-presentation.js";
+import { getVisitorLocation } from "./visitor-location.js";
 import { matchesUse, ediblePreset, safeContext, MODEL_VERSION, APP_VERSION } from "./discovery.js";
 import { aggregateClimate, applyClimateDelta, scoreSpecies, tiebreakScore, grade, gradeColor, monthlyDaylengths, monthlySlopeSolarFactors, monthlyFlatInsolation, maxSoilDepthCm, aggregateSoilProfile, normalizeSearch, koppenGeigerClass, KOPPEN_DESCRIPTIONS, establishmentStrategy, sowingWindow, csvEscape } from "./scoring.js";
 import { DICTS, LANGS, NAMES, LOCALES, MONTHS_ALL } from "./i18n.js";
@@ -26,12 +29,12 @@ const TEXTURE_NAMES = { light: "light (sandy)", medium: "medium (loamy)", heavy:
 const map = L.map("map", { zoomControl: true, worldCopyJump: true, attributionControl: false }).setView([-15, -52], 4);
 map.zoomControl.setPosition("bottomleft");
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-  maxZoom: 20, maxNativeZoom: 19,
+  maxZoom: 20, maxNativeZoom: 19, crossOrigin: "anonymous",
   attribution: "Imagery &copy; Esri, Vantor, Earthstar Geographics",
 }).addTo(map);
 // ponytail: CARTO labels now watermark "API KEY REQUIRED"; Esri reference labels are keyless like the imagery
 L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
-  maxZoom: 20, maxNativeZoom: 19, attribution: "Labels &copy; Esri",
+  maxZoom: 20, maxNativeZoom: 19, crossOrigin: "anonymous", attribution: "Labels &copy; Esri",
 }).addTo(map);
 
 let SPECIES = [], NATIVES = {}, NATURALIZED = {}, NAMES_PT = {}, SOURCING = null, INVASIVES = {}, NATIVES_L3 = {}, L3_REGIONS = {}, NATIVES_GEO = {};
@@ -187,6 +190,7 @@ geoResults.addEventListener("click", e => {
 function pickPlace(h) {
   geoResults.hidden = true;
   geoInput.value = h.name;
+  document.dispatchEvent(new CustomEvent("replantio:place-selected", {detail: h.name}));
   map.flyTo([h.lat, h.lng], h.zoom, { duration: 1.6 });
 }
 
@@ -507,14 +511,11 @@ async function analyze(pts) {
     <div class="p-body">
       <div class="loading">
         <div class="load-step active" id="ls-climate"><span class="dot"></span><span class="lt">${tr("Climate normals &middot; Open-Meteo ERA5, 10 years daily")}</span></div>
-        <div class="load-step" id="ls-soil"><span class="dot"></span><span class="lt">${tr("Soil profile &middot; SoilGrids 2.0")}</span></div>
+        <div class="load-step active" id="ls-soil"><span class="dot"></span><span class="lt">${tr("Soil profile &middot; SoilGrids 2.0")}</span></div>
         <div class="load-step" id="ls-score"><span class="dot"></span><span class="lt">${tfmt("Scoring {n} species", { n: fmt(SPECIES.length || 1021) })}</span></div>
         <div class="load-elapsed"><span class="pxg">${"<i></i>".repeat(9)}</span><span class="mono" id="load-elapsed">0.0s</span></div>
       </div>
-      <div class="skel">
-        <div class="skel-fig"></div>
-        <div class="skel-row"></div><div class="skel-row"></div><div class="skel-row"></div>
-      </div>
+
     </div>`);
 
   // elapsed-time readout; self-clears when the loading markup is replaced
@@ -529,8 +530,12 @@ async function analyze(pts) {
   const soilP = fetchSoil(c, ctl.signal);
   const placeP = fetchPlace(c, ctl.signal);
   const terrainP = fetchTerrain(c, ctl.signal);
-  climP.then(() => step("ls-climate", "ls-soil"), () => {});
-  soilP.then(() => step("ls-soil", "ls-score"), () => {});
+  climP.then(() => step("ls-climate"), () => {});
+  soilP.then(value => {
+    if (ctl.signal.aborted) return;
+    step("ls-soil");
+    if (!value) { const label = document.querySelector("#ls-soil .lt"); if (label) label.textContent = tr("Soil data unavailable; using climate"); }
+  }, () => {});
 
   let clim, agg;
   try {
@@ -557,6 +562,8 @@ async function analyze(pts) {
   if (ctl.signal.aborted) return;
 
   await speciesReady;
+  if (ctl.signal.aborted) return;
+  $("#ls-score")?.classList.add("active");
   const site = { ...agg, ph: soil?.ph ?? soil?.phh2o ?? null, soil: soil ?? null, lat: c.lat, elevation: clim.elevation, place: place?.label ?? null, terrain };
   if (terrain && terrain.slope >= 1.5 && terrain.aspectDeg != null && agg.rad != null) {
     const monthlyFactors = monthlySlopeSolarFactors(c.lat, terrain.slope, terrain.aspectDeg);
@@ -1341,7 +1348,8 @@ content.addEventListener("click", e => {
 
   const head = e.target.closest("[data-toggle]");
   if (head) {
-    const body = head.nextElementSibling;
+    const body = head.parentElement.querySelector(".sp-body");
+    if (!body) return;
     const item = current.scored.find(x => x.sp.id === +head.parentElement.dataset.id);
     if (body.hidden && !body.innerHTML) body.innerHTML = speciesDetail(item.sp.id);
     body.hidden = !body.hidden;
@@ -1443,6 +1451,8 @@ function climateSvg(site) {
   </svg>`;
 }
 
+const dt = key => detailLabel(key, LANG);
+
 const slugify = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
@@ -1462,32 +1472,38 @@ function sourcingMarkup(sp) {
   // verified product links first: only stores that provably stock THIS species
   const kind = sp.tree || sp.porte === "shrub" ? "muda" : "semente";
   const prod = SOURCING.products?.[sp.id] ?? {};
-  const direct = shops
-    .map(sh => {
-      const hit = prod[sh.id]?.[kind] ?? prod[sh.id]?.[kind === "muda" ? "semente" : "muda"];
-      return hit ? `<a href="${hit.url}" target="_blank" rel="noopener">${sh.name}${hit.price ? ` <span class="chk">${sh.cur ?? "$"}${hit.price.toLocaleString(LOCALE)}</span>` : ""}</a>` : null;
-    })
-    .filter(Boolean).join(" &middot; ");
-  const links = shops.filter(sh => sh.search).map(sh => {
-    const url = sh.search.includes("{slug}")
+  const direct = shops.map(sh => {
+    const hit = prod[sh.id]?.[kind] ?? prod[sh.id]?.[kind === "muda" ? "semente" : "muda"];
+    return hit ? { sh, hit } : null;
+  }).filter(Boolean);
+  const searches = shops.filter(sh => sh.search).map(sh => ({
+    name: sh.name,
+    url: sh.search.includes("{slug}")
       ? sh.search.replace("{slug}", slugify(`${kindWord} ${term}`))
-      : sh.search.replace("{q}", encodeURIComponent(term));
-    return `<a href="${url}" target="_blank" rel="noopener">${sh.name}</a>`;
-  }).join(" &middot; ");
-  const dirRow = dirs.map(d => `<a href="${d.url}" target="_blank" rel="noopener"${d.note ? ` title="${d.note}"` : ""}>${d.name}</a>`).join(" &middot; ");
+      : sh.search.replace("{q}", encodeURIComponent(term)),
+  }));
   const band = priceBand(sp);
-  const horto = (SOURCING.hortos || []).find(h =>
+  const horto = cc === "BR" && (SOURCING.hortos || []).find(h =>
     h.municipio && current.city && h.municipio.localeCompare(current.city, "pt", { sensitivity: "base" }) === 0);
-  const nets = (SOURCING.networks || []).filter(n => current.uf && (n.uf || []).includes(current.uf)).slice(0, 2);
-  return `<div class="section-h">${tr("Where to get it")}</div>
-    <div class="stats getrows" style="margin-top:0">
-      ${horto ? `<div class="stat wide"><span class="sk gfree">${tr("free")}</span><span class="sv"><a href="${horto.url}" target="_blank" rel="noopener">${horto.name}</a>${horto.limit ? ` &middot; ${tfmt("up to {n} seedlings", { n: horto.limit })}` : ""}${horto.scope === "quintal" ? ` &middot; ${tr("for planting on your own property")}` : ""}</span></div>` : ""}
-      ${direct ? `<div class="stat wide"><span class="sk">${tr("buy")}</span><span class="sv">${direct}</span></div>` : ""}
-      ${links ? `<div class="stat wide"><span class="sk">${tr("search stores")}</span><span class="sv">${links}</span></div>` : ""}
-      ${dirRow ? `<div class="stat wide"><span class="sk">${tr("find a nursery")}</span><span class="sv">${dirRow}</span></div>` : ""}
-      ${nets.length ? `<div class="stat wide"><span class="sk">${tr("seed networks")}</span><span class="sv">${nets.map(n => `<a href="${n.url}" target="_blank" rel="noopener">${n.name}</a>`).join(" &middot; ")}</span></div>` : ""}
-      ${band ? `<div class="stat wide"><span class="sk">${tr("typical price")}</span><span class="sv">${band}${SOURCING.bands?.checked ? ` <span class="chk">(${SOURCING.bands.checked})</span>` : ""}</span></div>` : ""}
-    </div>`;
+  const nets = cc === "BR" ? (SOURCING.networks || []).filter(n => current.uf && (n.uf || []).includes(current.uf)).slice(0, 2) : [];
+  const link = (url, name, label) => `<a class="source-link" href="${url}" target="_blank" rel="noopener"><span>${name}</span><span class="source-action">${label} ↗</span></a>`;
+  const productLink = ({sh,hit}) => link(hit.url, sh.name, dt("View listing"));
+  const primary = direct.length ? direct.slice(0, 2).map(productLink).join("")
+    : searches.slice(0, 2).map(sh => link(sh.url, sh.name, dt("Search"))).join("");
+  const extra = (direct.length ? searches : searches.slice(2));
+  return `<section class="sourcing-clear getrows">
+    <h3>${tr("Where to get it")}</h3>
+    ${horto ? `<div class="source-free">${link(horto.url, horto.name, tr("free"))}${horto.limit ? `<p>${tfmt("up to {n} seedlings", { n: horto.limit })}${horto.scope === "quintal" ? ` · ${tr("for planting on your own property")}` : ""}</p>` : ""}</div>` : ""}
+    ${primary}
+    <p class="source-note">${dt("Check current price and availability with the supplier.")}</p>
+    <details class="detail-fold source-more"><summary>${dt("More places to look")}</summary>
+      ${direct.slice(2).map(productLink).join("")}
+      ${extra.map(sh => link(sh.url, sh.name, dt("Search"))).join("")}
+      ${dirs.map(d => link(d.url, d.name, tr("find a nursery"))).join("")}
+      ${nets.length ? `<p>${dt("Local seed networks")}</p>${nets.map(n => link(n.url, n.name, "")).join("")}` : ""}
+      ${band ? `<p class="source-note">${dt("Reference price")}: ${band}${SOURCING.bands?.checked ? ` (${SOURCING.bands.checked})` : ""}</p>` : ""}
+    </details>
+  </section>`;
 }
 
 // Baskin & Baskin dormancy codes to full display names (translated via i18n).
@@ -1550,57 +1566,32 @@ function speciesDetail(id) {
     <div class="sp-photo" data-hero="${sp.id}" hidden></div>
     <div class="sp-meta"><span class="grade">${tr(grade(s.score))}</span><span class="sep">&middot;</span>${tfmt("{rate} growth &middot; {zone}", { rate: tr(rate), zone: tr(zone) })}</div>
     <div class="sp-uses">${sp.wet ? `<span class="it wet" title="${tr("Needs standing water or saturated soil year-round (EcoCrop drainage)")}">${tr("wetland")}</span>` : ""}${sp.nfix ? `<span class="it nfix" title="${tr("Biological nitrogen fixer: enriches degraded soils with atmospheric nitrogen")}">${tr("N-fixer")}</span>` : ""}${sp.uses.map(u => `<span class="it">${tr(USE_LABELS[u] ?? u)}</span>`).join("")}</div>
-    ${sourcingMarkup(sp)}
-    ${sp.tree ? `<div class="growth-fig">${growthSvg(sp)}
-      <div class="fig-cap">${tfmt("Reaches ~95% of its max height in ~{n} years (class-level model).", { n: fmt(mat) })}</div>
-    </div>` : ""}
-
+    <details class="detail-fold"${s.score <= 0.4 ? " open" : ""}>
+      <summary>${dt("Climate and soil fit")}</summary>${factors}<div class="stats">${win}</div>
+    </details>
+    ${growthMarkup(sp, LANG)}
+    <h3 class="detail-heading">${dt("How to plant")}</h3>
     <div class="stats">
-      ${s.strat ? `<div class="stat"><span class="sk">${tr("Establishment")}</span><span class="sv">${tr(s.strat.labelKey)} <span class="adm">(${tr(s.strat.confidenceKey)})</span></span></div>` : ""}
+      ${s.strat ? `<div class="stat"><span class="sk">${dt("Planting material")}</span><span class="sv">${tr(s.strat.labelKey === "Nursery seedlings (standard)" ? "Nursery seedlings" : s.strat.labelKey)}${s.strat.confidenceKey === "Low confidence" ? ` <span class="adm">(${tr(s.strat.confidenceKey)})</span>` : ""}</span></div>` : ""}
       ${s.strat?.sowingWindow?.start != null ? `<div class="stat"><span class="sk">${tr("Sowing window")}</span><span class="sv">${s.strat.sowingWindow.length === 1 ? MONTHS[s.strat.sowingWindow.start] : `${MONTHS[s.strat.sowingWindow.start]}&ndash;${MONTHS[(s.strat.sowingWindow.start + s.strat.sowingWindow.length - 1) % 12]}`}</span></div>` : (s.strat?.sowingWindow?.length ? `<div class="stat"><span class="sk">${tr("Sowing window")}</span><span class="sv">${tfmt("~{n} months (rainy season)", { n: s.strat.sowingWindow.length })}</span></div>` : "")}
+      ${!sp.tree && sp.cycle && (sp.cycle[0] || sp.cycle[1]) ? `<div class="stat"><span class="sk">${tr("Cycle")}</span><span class="sv">${tfmt("{a} to {b} days", { a: fmt(sp.cycle[0] ?? sp.cycle[1]), b: fmt(sp.cycle[1] ?? sp.cycle[0]) })}</span></div>` : ""}
+      ${sp.ktmpr != null ? `<div class="stat"><span class="sk">${tr("Hardy to")}</span><span class="sv">${sp.ktmpr.toFixed(0)} &deg;C</span></div>` : ""}
+    </div>
+    ${sourcingMarkup(sp)}
+    <details class="detail-fold model-details"><summary>${dt("Carbon and model details")}</summary>
+    <div class="stats">
+      ${s.strat ? `<div class="stat"><span class="sk">${tr("Establishment")}</span><span class="sv">${tr(s.strat.confidenceKey)}</span></div>` : ""}
       ${s.strat?.dormancy && DORMANCY_NAMES[s.strat.dormancy] && !String(s.strat.dormancySource ?? "").startsWith("lifeform") ? `<div class="stat"><span class="sk">${tr("Seed Dormancy")}</span><span class="sv">${tr(DORMANCY_NAMES[s.strat.dormancy])}${/family|genus|taxon/.test(String(s.strat.dormancySource ?? "")) ? ` <span class="adm">(${tr("family or genus prior")})</span>` : ""}</span></div>` : ""}
       ${sp.tree ? `<div class="stat"><span class="sk">${tr("Trunk &oslash; 20 yr")}</span><span class="sv">${d20.toFixed(0)} cm</span></div>
-      <div class="stat"><span class="sk">${tr("Canopy, 20 yr")}</span><span class="sv">${crown20.toFixed(1)} m &middot; ${fmt(Math.PI / 4 * crown20 * crown20)} m&sup2;</span></div>
       <div class="stat"><span class="sk">${tr("CO&#8322;e/tree, 20 yr")}</span><span class="sv">${fmt(co2Tree20)} kg</span></div>
       <div class="stat"><span class="sk">${tr("Stand CO&#8322;e, 20 yr")}</span><span class="sv">${fmt(co2Ha20)} t/ha</span></div>` : ""}
-      ${!sp.tree && sp.cycle && (sp.cycle[0] || sp.cycle[1]) ? `<div class="stat"><span class="sk">${tr("Cycle")}</span><span class="sv">${tfmt("{a} to {b} days", { a: fmt(sp.cycle[0] ?? sp.cycle[1]), b: fmt(sp.cycle[1] ?? sp.cycle[0]) })}</span></div>` : ""}
-      ${win}
-      ${sp.ktmpr != null ? `<div class="stat"><span class="sk">${tr("Hardy to")}</span><span class="sv">${sp.ktmpr.toFixed(0)} &deg;C</span></div>` : ""}
       <div class="stat"><span class="sk" title="${tr("Rescored on a 2040-2049 CMIP6 projection (MRI-AGCM3-2-S), same scoring engine")}">${tr("Score in the 2040s")}</span><span class="sv" data-f45stat="${sp.id}">${f45Text(s)}</span></div>
       ${sp.tree ? `<div class="stat"><span class="sk">${tr("Trees in this area, 3&times;3 m")}</span><span class="sv">${fmtC(trees)}</span></div>
       <div class="stat wide"><span class="sk">${tr("Area CO&#8322;e by year 20")}</span><span class="sv">${fmtC(co2Ha20 * current.ha)} t</span></div>` : ""}
     </div>
-    ${factors}`;
+    ${sp.tree ? `<p class="source-note">${tfmt("Reaches ~95% of its max height in ~{n} years (class-level model).", { n: fmt(mat) })}</p>` : ""}
+    </details>`;
 }
-
-// ---------- growth chart ----------
-// Height growth. The 40 m ceiling is shared across species so they compare
-// honestly, which is why a short species leaves the upper half empty on purpose.
-function growthSvg(sp) {
-  const pts = projection(sp, 40);
-  const W = 376, H = 116, L = 26, R = 4, T = 9, B = 16, ymax = 40;
-  const x = t => L + (t / 40) * (W - L - R);
-  const y = h => T + (1 - h / ymax) * (H - T - B);
-  const MONO = "IBM Plex Mono, monospace";
-  const KO = `paint-order="stroke" stroke="rgba(13,17,14,.9)" stroke-width="2.6" stroke-linejoin="round"`;
-  const path = pts.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.h).toFixed(1)}`).join("");
-  const yrules = [20, 40].map(v =>
-    `<line x1="${L}" y1="${y(v).toFixed(1)}" x2="${W - R}" y2="${y(v).toFixed(1)}" stroke="rgba(255,255,255,.055)"/>
-     <text x="${L - 5}" y="${(y(v) + 3).toFixed(1)}" fill="#6b786f" font-size="8.5" font-family="${MONO}" text-anchor="end">${v}m</text>`).join("");
-  const xlab = [10, 20, 30, 40].map(t =>
-    `<text x="${x(t).toFixed(1)}" y="${H - 4}" fill="#6b786f" font-size="8.5" font-family="${MONO}" text-anchor="${t === 40 ? "end" : "middle"}">${t}${tr("y")}</text>`).join("");
-  const marks = [10, 20].map(t =>
-    `<circle cx="${x(t).toFixed(1)}" cy="${y(pts[t].h).toFixed(1)}" r="2.2" fill="#63c987"/>
-     <text x="${x(t).toFixed(1)}" y="${(y(pts[t].h) - 7).toFixed(1)}" fill="#e8ede8" font-size="9" font-family="${MONO}" text-anchor="middle" ${KO}>${pts[t].h.toFixed(0)}m</text>`).join("");
-  const hover = [5, 10, 15, 20, 25, 30, 35, 40].map(t =>
-    `<circle cx="${x(t).toFixed(1)}" cy="${y(pts[t].h).toFixed(1)}" r="10" fill="transparent"><title>${t} ${tr("yr")} &middot; ${fmt(pts[t].h, 1)} m &middot; ${tr("trunk")} ${fmt(pts[t].d)} cm &middot; ${fmt(pts[t].co2)} kg CO&#8322;e</title></circle>`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="height growth curve">
-    ${yrules}
-    <line x1="${L}" y1="${y(0)}" x2="${W - R}" y2="${y(0)}" stroke="rgba(255,255,255,.09)"/>
-    <path d="${path}" fill="none" stroke="#63c987" stroke-width="1.7" stroke-linecap="round"/>
-    ${marks}${xlab}${hover}</svg>`;
-}
-
 
 // ---------- planting simulator: trees from above, growing over a year slider ----------
 // The ACTIVE simulation (the one with the slider pill) lives in SIM; drawing or
@@ -1701,8 +1692,11 @@ function startSim(item) {
   ctl.id = "sim";
   ctl.innerHTML = `<span class="sim-name">${plainName(item.sp)}</span>
     <input type="range" min="0" max="${maxV}" step="1" value="${startV}">
-    <span class="sim-label mono"></span>
-    <span class="sim-note">${note ? note + " &middot; " : ""}${tr("click plants a sapling · right-click removes it · Cmd+Z undoes")}</span>
+    <span class="sim-year mono"></span>
+    <details class="sim-info"><summary aria-label="Simulation information">ⓘ</summary><div>
+      <span class="sim-label mono"></span>
+      <span class="sim-note">${note ? note + " &middot; " : ""}${tr("click plants a sapling · right-click removes it · Cmd+Z undoes")}</span>
+    </div></details>
     <button class="panel-close" data-simclose title="${tr("Close")}">&times;</button>`;
   document.body.appendChild(ctl);
   SIM = { item, cls, trees, ctl, year: nt ? startV / 365 : startV, fullCount, rnd, poly: shape,
@@ -1842,6 +1836,7 @@ function drawSim() {
       label = `${tr("year")} ${THIS_YEAR + Math.round(SIM.year)} · ${h.toFixed(1)} m · ${tr("crown")} ${disp.crown.toFixed(1)} m · ${fmtC(Math.round(SIM.fullCount * disp.keep) + manual)} ${tr("trees")}`;
     }
     SIM.ctl.querySelector(".sim-label").textContent = label;
+    SIM.ctl.querySelector(".sim-year").textContent = label.split(" · ")[0];
     updateProj();
   }
 }
@@ -2362,6 +2357,8 @@ function toast(msg) {
 }
 
 // ---------- plantable-land radar (OSM Overpass) ----------
+let radarRequest = null;
+map.on("movestart", () => radarRequest?.abort());
 let radarLayer = null, radarCands = [], radarIdx = -1, radarNav = null;
 const CAND_STYLE = { color: "#e5b26b", weight: 2, dashArray: "5 4", fillColor: "#d7a463", fillOpacity: 0.22 };
 const CAND_ACTIVE = { color: "#f0c98a", weight: 3, dashArray: null, fillColor: "#d7a463", fillOpacity: 0.4 };
@@ -2401,21 +2398,17 @@ document.addEventListener("keydown", e => {
 
 async function radarScan() {
   const btn = $("#radar-btn");
+  if (radarRequest) { radarRequest.abort(); return; }
   if (radarLayer) { radarLayer.remove(); radarLayer = null; radarNavClose(); btn.classList.remove("armed"); return; }
   if (map.getZoom() < 13) { toast(tr("Zoom in to city scale to scan for plantable land.")); return; }
   btn.classList.add("armed");
   const b = map.getBounds();
-  const bbox = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`;
-  const q = `[out:json][timeout:25];(way["landuse"~"^(brownfield|greenfield|meadow|grass|village_green|allotments)$"](${bbox});way["abandoned:landuse"](${bbox}););out geom 200;`;
+  const request = radarRequest = new AbortController();
+  $("#radar-label").textContent = tr("Scanning…");
+  btn.setAttribute("aria-busy", "true");
   try {
-    const r = await fetch("https://overpass-api.de/api/interpreter", {
-      method: "POST",
-      body: "data=" + encodeURIComponent(q),
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    });
-    const j = await r.json();
-    const cands = (j.elements ?? []).filter(e => e.type === "way" && e.geometry?.length >= 4)
-      .map(e => ({ tag: e.tags?.landuse ?? e.tags?.["abandoned:landuse"] ?? "?", pts: e.geometry.map(g => [g.lat, g.lon]) }));
+    const cands = await scanLand([b.getSouth(), b.getWest(), b.getNorth(), b.getEast()], {signal:request.signal});
+    if (request.signal.aborted) return;
     if (!cands.length) {
       toast(tr("Nothing promising in this view. Try another neighborhood."));
       btn.classList.remove("armed");
@@ -2453,10 +2446,17 @@ async function radarScan() {
         $("#radar-btn").classList.remove("armed");
       }
     });
+    radarRequest = null;
     radarGoTo(0);
-  } catch {
+  } catch (error) {
+    if (error.name === "AbortError") return;
     toast(tr("The land scan service is busy; try again in a minute."));
     btn.classList.remove("armed");
+  } finally {
+    if (radarRequest === request) radarRequest = null;
+    btn.removeAttribute("aria-busy");
+    $("#radar-label").textContent = tr("Find land");
+    if (!radarLayer) btn.classList.remove("armed");
   }
 }
 
@@ -2709,11 +2709,12 @@ function csvExport() {
 document.title = "Replantio";
 geoInput.placeholder = tr("Search a city or place");
 $("#draw-label").textContent = tr("Draw area");
+$("#grow-label").textContent = tr("Can I grow…?");
 hint.innerHTML = tr("Click to drop points &middot; right-click, double-click or click the first point to close &middot; Esc cancels");
-$("#import-btn").title = tr("Import area (GeoJSON, KML, zipped shapefile)");
+
 $("#radar-btn").title = tr("Find plantable land in this view");
 $("#radar-label").textContent = tr("Find land");
-$("#import-label").textContent = tr("Import");
+
 $("#radar-btn").addEventListener("click", radarScan);
 const syncRadarBtn = () => { $("#radar-btn").hidden = map.getZoom() < 13 && !radarLayer; };
 map.on("zoomend", syncRadarBtn);
@@ -2740,7 +2741,7 @@ locCtl.onAdd = () => {
 };
 locCtl.addTo(map);
 const importInput = $("#import-input");
-$("#import-btn").addEventListener("click", () => importInput.click());
+
 importInput.addEventListener("change", () => { if (importInput.files[0]) importGeometryFile(importInput.files[0]); importInput.value = ""; });
 map.getContainer().addEventListener("dragover", e => e.preventDefault());
 map.getContainer().addEventListener("drop", e => {
@@ -2757,7 +2758,7 @@ aboutEl.innerHTML = `
   &middot; <a href="https://github.com/gdavidss/replantio" target="_blank" rel="noopener">${tr("Open source on GitHub")}</a></p>
   <div class="about-initiative">
     <p>${tr("An initiative of")} <a href="https://cibernetico.org" target="_blank" rel="noopener">Movimento Cibernético Brasileiro</a>.</p>
-    <a class="about-org" href="https://cibernetico.org" target="_blank" rel="noopener"><img src="assets/mcbr.svg" alt="Movimento Cibernético Brasileiro" width="131" height="48" loading="lazy"></a>
+    <a class="about-org" href="https://cibernetico.org" target="_blank" rel="noopener"><img src="assets/mcbr-light.svg" alt="Movimento Cibernético Brasileiro" width="131" height="48" loading="lazy"></a>
   </div>`;
 brandEl.addEventListener("click", () => { aboutEl.hidden = !aboutEl.hidden; });
 document.addEventListener("click", e => {
@@ -2795,9 +2796,8 @@ restoreFromHash();
 if (!location.hash && !shapes.length) {
   // IP-based approximate locate: iOS blocks the geolocation prompt without a
   // user gesture, so entry never asks; precise GPS lives on the locate button.
-  const ipLocate = fetch("https://api.bigdatacloud.net/data/reverse-geocode-client")
-    .then(r => r.json())
-    .then(j => j.latitude ? [j.latitude, j.longitude] : null)
+  const ipLocate = getVisitorLocation()
+    .then(j => Number.isFinite(j?.latitude) && Number.isFinite(j?.longitude) ? [j.latitude, j.longitude] : null)
     .catch(() => null);
   ipLocate.then(p => {
     if (p && map.getZoom() < 6 && !shapes.length) map.setView(p, 13);
@@ -2833,4 +2833,51 @@ if (!location.hash && !shapes.length) {
 }
 
 const cap = s => s.charAt(0).toLocaleUpperCase(LOCALE) + s.slice(1);
-window.canopy = { map, analyze, get current() { return current; } }; // test hook
+window.canopy = { map, analyze, viewportCatalogue, inspectViewport, plantPhoto: sp => inatPhoto({sp}), get current() { return current; } }; // test hook
+
+// Viewport search shares the exact EcoCrop scorer and source adapters with drawn areas.
+// This is a center-point screening, not a claim of uniform conditions across the viewport.
+const viewportCache = new Map();
+async function viewportCatalogue() {
+  await speciesReady;
+  return SPECIES.map(sp => ({id:sp.id, name:plainName(sp), sci:sp.sci,
+    aliases:[NAMES_PT[sp.id]?.nome, ...(NAMES_PT[sp.id]?.aka ?? []), sp.common, ...(sp.aka ?? [])].filter(Boolean)}));
+}
+async function inspectViewport(bounds, signal) {
+  const c = bounds.getCenter(); c.lng = ((c.lng + 180) % 360 + 360) % 360 - 180;
+  const key = `${c.lat.toFixed(4)},${c.lng.toFixed(4)}`;
+  if (viewportCache.has(key)) return viewportCache.get(key);
+  const optional = promise => Promise.race([promise.catch(() => null), new Promise(r => setTimeout(() => r(null), 8000))]);
+  const [clim, soil, place, terrain] = await Promise.all([
+    fetchClimate(c, signal), optional(fetchSoil(c, signal)), optional(fetchPlace(c, signal)), optional(fetchTerrain(c, signal)), speciesReady,
+  ]);
+  if (signal.aborted) throw new DOMException('Cancelled', 'AbortError');
+  const site = {...aggregateClimate(clim.daily), ph:soil?.ph ?? null, soil, lat:c.lat, elevation:clim.elevation, terrain};
+  if (terrain && terrain.slope >= 1.5 && terrain.aspectDeg != null && site.rad != null) {
+    const factors = monthlySlopeSolarFactors(c.lat, terrain.slope, terrain.aspectDeg);
+    const weights = monthlyFlatInsolation(c.lat), total = weights.reduce((a,b)=>a+b,0);
+    site.radSlope = site.rad * (total > 0 ? factors.reduce((a,f,i)=>a+f*weights[i],0)/total : 1);
+  }
+  const region = L3_REGIONS[place?.cc]?.[place?.uf];
+  const plantingWindow = sowingWindow(site);
+  const rows = SPECIES.map(sp => {
+    const range = NATIVES_GEO[sp.id], domain = NATIVES_GEO._dominio;
+    const native = range && domain && c.lat >= domain.lat[0] && c.lat <= domain.lat[1] && c.lng >= domain.lng[0] && c.lng <= domain.lng[1]
+      ? geoInRange(range,c.lat,c.lng) : !!(region && NATIVES_L3[sp.id]?.includes(region));
+    const countryNative = !!place?.cc && (NATIVES[sp.id] ?? []).includes(place.cc);
+    const countryNaturalized = !!place?.cc && (NATURALIZED[sp.id] ?? []).includes(place.cc);
+    const rankEv = {native, countryNative, countryNaturalized};
+    const result = scoreSpecies(sp, site, {native, countryNative:!L3_REGIONS[place?.cc] && countryNative,
+      countryNaturalized:!L3_REGIONS[place?.cc] && countryNaturalized, rankEv});
+    const invasive = !!place?.cc && (INVASIVES[sp.id] ?? []).includes(place.cc) && !native && !(!L3_REGIONS[place.cc] && countryNative);
+    const limits = Object.entries(result.factors).filter(([,v])=>typeof v === 'number' && v < .8).sort((a,b)=>a[1]-b[1]).slice(0,3).map(([k])=>k);
+    return {id:sp.id, name:plainName(sp), sci:sp.sci, score:result.score, native:countryNative, invasive,
+      sp, planting:establishmentStrategy(sp,site,plantingWindow),
+      grade:invasive ? tr('recorded as invasive here; not recommended') : tr(grade(result.score)), limits};
+  }).sort((a,b)=>Number(a.invasive)-Number(b.invasive) || b.score-a.score);
+  const result = {rows, center:c, place:place?.label, soilAvailable:!!soil,
+    water:site.ph == null && (site.elevation == null || site.elevation < 1)};
+  if (viewportCache.size >= 12) viewportCache.delete(viewportCache.keys().next().value);
+  viewportCache.set(key,result);
+  return result;
+}

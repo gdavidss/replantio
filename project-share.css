@@ -1,0 +1,8 @@
+.project-share-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 14px; }
+.project-share-options[hidden] { display: none; }
+.project-share-options a, .project-share-options button { display: block; margin: 0; padding: 10px 12px; border: 1px solid rgba(16,32,26,.18); border-radius: 7px; background: transparent; color: #0b6b3a; text-decoration: none; font: 500 13px/1.4 'Avenir Next', Avenir, system-ui, sans-serif; text-align: left; cursor: pointer; }
+.project-share-options a:hover, .project-share-options button:hover { background: rgba(184,211,107,.2); }
+.project-share-options .project-share-copy { grid-column: 1/-1; text-align: center; }
+.project-share-options :focus-visible { outline: 2px solid #0b6b3a; outline-offset: 2px; }
+.welcome-share-url { width: 100%; padding: 8px; font: inherit; border: 1px solid rgba(16,32,26,.18); border-radius: 6px; }
+@media(max-width:760px) { .project-share-options a, .project-share-options button { min-height: 44px; font-size: 14px; } }

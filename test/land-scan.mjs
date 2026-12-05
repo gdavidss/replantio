@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {scanLand} from '../land-scan.js';
+const polygon={type:'way',id:1,tags:{landuse:'grass'},geometry:[{lat:1,lon:1},{lat:1,lon:2},{lat:2,lon:2},{lat:1,lon:1}]};
+let calls=0;
+const response=data=>({ok:true,json:async()=>data});
+let rows=await scanLand([1,1,2,2],{endpoints:['primary','fallback'],fetcher:async()=>{calls++;return calls===1 ? {ok:false,status:406} : response({elements:[polygon]});}});
+assert.equal(calls,2);assert.equal(rows.length,1);
+await scanLand([1,1,2,2],{fetcher:()=>{throw new Error('cache miss')}});
+calls=0;rows=await scanLand([2,2,3,3],{endpoints:['primary','fallback'],fetcher:async()=>{calls++;if(calls===1)return {ok:true,json:async()=>{throw new SyntaxError('HTML outage')}};return response({elements:[polygon,{...polygon,geometry:polygon.geometry.slice(0,3)}]});}});
+assert.equal(calls,2);assert.equal(rows.length,1);
+calls=0;rows=await scanLand([3,3,4,4],{fetcher:async()=>{calls++;return response({elements:[]})}});assert.equal(calls,1);assert.equal(rows.length,0);
+const ctl=new AbortController();calls=0;
+await assert.rejects(scanLand([4,4,5,5],{signal:ctl.signal,fetcher:async()=>{calls++;ctl.abort();throw new DOMException('Cancelled','AbortError')}}),{name:'AbortError'});assert.equal(calls,1);
+calls=0;
+rows=await scanLand([5,5,6,6],{timeout:10,endpoints:['primary','fallback'],fetcher:async(_,{signal})=>{calls++;if(calls===2)return response({elements:[]});return new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(new DOMException('Timed out','AbortError'))));}});assert.equal(calls,2);
+console.log('PASS: land scan fallback, HTML outage, cache, valid geometry, empty results, cancellation and timeout.');

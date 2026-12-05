@@ -36,12 +36,14 @@ html, body { margin: 0; height: 100%; background: #0a0d0b; color: var(--text); }
 .brand {
   display: flex; align-items: center; gap: 8px;
   background: var(--glass); border: 1px solid var(--line-2);
-  padding: 10px 16px 10px 13px; border-radius: var(--radius);
+  padding: 5px 12px; border-radius: var(--radius);
   font-weight: 500; font-size: 15px; letter-spacing: 0.2px;
   color: var(--accent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
-.brand span { color: var(--text); }
+.brand span { display: flex; align-items: center; }
+.brand-mark { display: block; flex: none; }
+.brand-wordmark { display: block; width: 104px; height: 32px; }
 
 .search { position: relative; }
 .search input {
