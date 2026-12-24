@@ -1158,6 +1158,18 @@ assert.equal(recalcDiverg.length, 0, `old/new recalcitrant gates diverge for ${r
     .filter(s => !curatedGenera.has(s.sci.split(" ")[0]))
     .map(s => s.sci);
   assert.deepEqual(uncurated, [], "all Fabaceae/Leguminosae genera in species.json are curated");
+
+  // Every nfix species carries a real family: EcoCrop FAMNAME is empty for 69
+  // legumes and holds "Cycadopsida" for Acacia nilotica (GBIF family overrides).
+  const nfixWithoutFamily = species.filter(s => s.nfix && !s.family).map(s => s.sci);
+  assert.deepEqual(nfixWithoutFamily, [], "all nitrogen-fixing species have a family");
+  const uncuratedNfix = species.filter(s => s.nfix).filter(s => !curatedGenera.has(s.sci.split(" ")[0])).map(s => s.sci);
+  assert.deepEqual(uncuratedNfix, [], "all nfix genera are curated in nodulation_traits.csv");
+  const classAsFamily = species.filter(s => /opsida$/.test(s.family || "")).map(s => s.sci);
+  assert.deepEqual(classAsFamily, [], "no species uses a botanical class as its family");
+  for (const [sci, family] of [["Acacia nilotica", "Leguminosae"], ["Aronia alnifolia", "Rosaceae"], ["Donaldsonia stenopetala", "Moringaceae"]]) {
+    assert.equal(by(sci).family, family, `${sci} family`);
+  }
 }
 
 console.log("all checks passed");

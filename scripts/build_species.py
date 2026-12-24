@@ -70,6 +70,15 @@ TAXONOMIC_RENAMES = {
     2095: "Trema orientale",
 }
 
+# Family corrections for EcoCrop rows whose FAMNAME carries a botanical class
+# (e.g. "Cycadopsida") instead of a family. Verified against the GBIF Backbone
+# Taxonomy (usage keys in comments); Leguminosae follows the catalog spelling.
+FAMILY_OVERRIDES = {
+    2667: ("Leguminosae", "GBIF 2978421: synonym of Vachellia nilotica"),
+    3116: ("Rosaceae", "GBIF 5369601: synonym of Amelanchier alnifolia"),
+    363339: ("Moringaceae", "GBIF 3752335: synonym of Moringa stenopetala"),
+}
+
 # Duplicate synonym entries merged into their accepted counterparts by Kew WCVP deduplication audit
 EXCLUDED_DUPLICATE_IDS = {
     352, 505, 1110, 2071, 2090, 2334, 3578, 4055, 4185, 4564, 4768, 5101,
@@ -309,11 +318,13 @@ def load_nodulation_traits():
     if not NODULATION_SRC.exists():
         raise SystemExit(f"{NODULATION_SRC} not found — refusing build without verified nodulation table.")
     traits = {}
+    families = {}
     with open(NODULATION_SRC, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             genus = row["genus"].strip()
             traits[genus] = (row["nodulates"].strip().lower() == "yes")
-    return traits
+            families[genus] = row["family"].strip()
+    return traits, families
 
 
 def main():
@@ -328,7 +339,7 @@ def main():
         if not isinstance(seed_traits, dict):
             raise SystemExit(f"{SEED_TRAITS_PATH} must be a JSON object keyed by species id")
 
-    nodulation_traits = load_nodulation_traits()
+    nodulation_traits, nodulation_families = load_nodulation_traits()
 
     # ponytail: cp1252 per research; a few source bytes are pre-damaged, replace them
     with open(SRC, encoding="cp1252", errors="replace") as f:
@@ -424,11 +435,19 @@ def main():
 
         shade = ("shade" in (r.get("LIOPMN") or "").lower() or "shade" in (r.get("LIOPMX") or "").lower())
 
-        family = (r["FAMNAME"] or "").split(":")[-1]
+        family = (r["FAMNAME"] or "").split(":")[-1].strip()
         genus = sci.split()[0]
+        if code in FAMILY_OVERRIDES:
+            family = FAMILY_OVERRIDES[code][0]
+        elif not family and genus in nodulation_families:
+            # 69 legumes reach EcoCrop with an empty FAMNAME; the curated
+            # nodulation table already carries their family (Leguminosae).
+            family = nodulation_families[genus]
+        is_nfix = bool(nodulation_traits.get(genus, False))
+        if is_nfix and not family:
+            raise SystemExit(f"Nitrogen-fixing species {sci!r} has no family; curate it in FAMILY_OVERRIDES or nodulation_traits.csv")
         if family in {"Fabaceae", "Leguminosae"} and genus not in nodulation_traits:
             raise SystemExit(f"Uncurated Fabaceae genus {genus!r} ({sci}); add to data/nodulation_traits.csv")
-        is_nfix = bool(nodulation_traits.get(genus, False))
 
         # Seed-trait merge: st is bound once per row (entries are dicts keyed
         # by species id). storage=None (heterogeneous/uncertain) drops the

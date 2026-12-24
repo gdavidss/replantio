@@ -1020,10 +1020,10 @@
   "tsw_source": "species"
  },
  "10537": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
@@ -1546,10 +1546,10 @@
   "tsw_source": "species"
  },
  "10831": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous",
@@ -1915,19 +1915,19 @@
   "tsw_source": "species"
  },
  "11399": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "11401": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
@@ -2035,46 +2035,46 @@
   "storage_confidence": "uncertain"
  },
  "11661": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "11684": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "11687": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "11689": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "11691": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
@@ -2149,10 +2149,10 @@
   "storage_confidence": "empirical_species"
  },
  "11848": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.05,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (species)",
   "storage": "orthodox",
   "storage_confidence": "empirical_species"
@@ -2317,10 +2317,10 @@
   "tsw_source": "species"
  },
  "12245": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous",
@@ -2440,10 +2440,10 @@
   "tsw_source": "species"
  },
  "126290": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.05,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (species)",
   "storage": "orthodox",
   "storage_confidence": "empirical_species",
@@ -4576,28 +4576,28 @@
   "tsw_source": "species"
  },
  "197462": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "197464": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "197471": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
@@ -4744,10 +4744,10 @@
   "storage_confidence": "empirical_species"
  },
  "200000": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.35,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Uncertain / Insufficient data",
   "storage": null,
   "storage_confidence": "uncertain",
@@ -4828,10 +4828,10 @@
   "tsw_source": "species"
  },
  "202719": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.05,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (species)",
   "storage": "orthodox",
   "storage_confidence": "empirical_species",
@@ -5029,10 +5029,10 @@
   "tsw_source": "species"
  },
  "209333": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous",
@@ -7123,10 +7123,10 @@
   "tsw_source": "species"
  },
  "2667": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
@@ -8420,10 +8420,10 @@
   "storage_confidence": "empirical_species"
  },
  "3069": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.05,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (species)",
   "storage": "orthodox",
   "storage_confidence": "empirical_species",
@@ -8480,10 +8480,10 @@
   "tsw_source": "species"
  },
  "3116": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PD",
+  "dormancy_source": "taxon_prior (Baskin & Baskin)",
   "p_ds": 0.35,
-  "presow": "none",
+  "presow": "cold_stratification",
   "source": "Uncertain / Insufficient data",
   "storage": null,
   "storage_confidence": "uncertain"
@@ -9315,10 +9315,10 @@
   "tsw_source": "genus"
  },
  "3509": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.35,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Uncertain / Insufficient data",
   "storage": null,
   "storage_confidence": "uncertain",
@@ -10163,19 +10163,19 @@
   "storage_confidence": "uncertain"
  },
  "372218": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "372219": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
@@ -10205,10 +10205,10 @@
   "tsw_source": "species"
  },
  "372225": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous",
@@ -10229,10 +10229,10 @@
   "tsw_source": "species"
  },
  "372229": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous",
@@ -10262,19 +10262,19 @@
   "tsw_source": "species"
  },
  "372235": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.05,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (species)",
   "storage": "orthodox",
   "storage_confidence": "empirical_species"
  },
  "372247": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous",
@@ -10346,55 +10346,55 @@
   "storage_confidence": "uncertain"
  },
  "372263": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.05,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (species)",
   "storage": "orthodox",
   "storage_confidence": "empirical_species"
  },
  "372264": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "372265": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "372266": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "372267": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "372268": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
@@ -10436,19 +10436,19 @@
   "tsw_source": "species"
  },
  "372330": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
  },
  "372331": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.35,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Uncertain / Insufficient data",
   "storage": null,
   "storage_confidence": "uncertain"
@@ -12108,10 +12108,10 @@
   "tsw_source": "species"
  },
  "44268": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.35,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Uncertain / Insufficient data",
   "storage": null,
   "storage_confidence": "uncertain"
@@ -18236,10 +18236,10 @@
   "tsw_source": "species"
  },
  "74962": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.35,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Uncertain / Insufficient data",
   "storage": null,
   "storage_confidence": "uncertain"
@@ -18323,10 +18323,10 @@
   "tsw_source": "species"
  },
  "75752": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (default)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous",
@@ -18908,10 +18908,10 @@
   "storage_confidence": "uncertain"
  },
  "78215": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
@@ -19010,10 +19010,10 @@
   "tsw_source": "genus"
  },
  "78565": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.05,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (species)",
   "storage": "orthodox",
   "storage_confidence": "empirical_species",
@@ -19395,10 +19395,10 @@
   "tsw_source": "genus"
  },
  "8129": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.05,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (species)",
   "storage": "orthodox",
   "storage_confidence": "empirical_species",
@@ -21089,10 +21089,10 @@
   "tsw_source": "species"
  },
  "900": {
-  "dormancy": "ND",
-  "dormancy_source": "lifeform_heuristic (herb/grass)",
+  "dormancy": "PY",
+  "dormancy_source": "family_prior (Baskin & Baskin)",
   "p_ds": 0.08,
-  "presow": "none",
+  "presow": "scarification",
   "source": "Kew SID (genus)",
   "storage": "orthodox",
   "storage_confidence": "genus_homogeneous"
